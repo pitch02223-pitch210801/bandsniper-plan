@@ -1,0 +1,5 @@
+# 비밀/배포 파일은 절대 깃허브에 올리지 않는다. 플랜과 README 만 공개.
+*
+!.gitignore
+!README.md
+!bandsniper_plan.json

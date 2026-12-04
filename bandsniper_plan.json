@@ -1,9 +1,74 @@
 {
   "poll_seconds": 1,
+  "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
-  "_note": "auto-pull source. 비밀(텔레그램 토큰·바이낸스 키)은 서버 로컬에만. 여기엔 거래 레벨만.",
-  "_version": "autopull-init",
-  "plans": []
+  "_note": "2026-12-03 4플랜. 하방숏/상방롱 + 바닥롱 2갈래(쌍바닥 56,000 / 딥스윕 50,000). 생명선58,000 전저55,170 POC59,940 상방벽61,700. 비밀값(텔레그램 토큰)은 서버 secrets.json 에만. 폰에서 이 파일 레벨만 바꾸면 60초 내 봇 반영.",
+  "_version": "autopull-v1204",
+  "plans": [
+    {
+      "name": "하방 숏",
+      "side": "short",
+      "symbol": "BTCUSDT",
+      "arm_at": { "price": 58200, "dir": "down", "msg": "🎯 [하방숏 대기] 58,200 하향 접근 — 생명선 58,000 승부처. 깨면 하방 발산. 돌파/되돌림에서 숏 준비." },
+      "ladder": [
+        { "id": "S1", "price": 57900, "mode": "break", "buffer": 50, "hold_sec": 30, "msg": "🔴 [하방숏 ①] 57,900 하향 돌파+유지(30초) — 생명선 58,000 이탈 확정. 하방 발산 숏 1차." },
+        { "id": "S2", "price": 58000, "mode": "reject", "msg": "🔴 [하방숏 ②] 58,000 되돌림 거부 — 깨진 지지를 저항으로 거부. 숏 본진 추가(더 높은 평단)." }
+      ],
+      "stop": { "price": 58900, "msg": "🛑 [하방숏 손절] 58,900 상향 — 되돌림 거부 실패, 레인지 복귀. 숏 무효. 정리." },
+      "targets": [
+        { "id": "ST1", "price": 56500, "close_pct": 0.5, "breakeven": true, "msg": "🔴 [하방숏] T1 56,500 — 1차 반익절. 손절 본절로 이동." },
+        { "id": "ST2", "price": 55170, "close_pct": 0.3, "msg": "🔴 [하방숏] T2 55,170 전저 — 반털기. 쌍바닥/반등 잦은 자리." },
+        { "id": "ST3", "price": 51000, "close_pct": 1.0, "msg": "🔴 [하방숏] T3 51,000 — 러너 정리. 48~52k 강한 유동성 진입." }
+      ]
+    },
+    {
+      "name": "상방 롱",
+      "side": "long",
+      "symbol": "BTCUSDT",
+      "arm_at": { "price": 61400, "dir": "up", "msg": "🟢 [상방롱 대기] 61,400 상향 접근 — 매물대 벽/피보 23.6%. 61,700 돌파+유지 시 추세 롱." },
+      "ladder": [
+        { "id": "L1", "price": 61700, "mode": "break", "buffer": 50, "hold_sec": 30, "msg": "🟢 [상방롱 ①] 61,700 상향 돌파+유지(30초) — 삼각 상방 발산 확정. 추세 롱 1차." },
+        { "id": "L2", "price": 61700, "mode": "reclaim", "buffer": 50, "hold_sec": 30, "msg": "🟢 [상방롱 ②] 61,700 되돌림 지지 반전 — 깨진 저항을 지지로. 롱 본진 추가." }
+      ],
+      "stop": { "price": 61000, "msg": "🛑 [상방롱 손절] 61,000 — 돌파 실패, 범위 복귀(가짜돌파). 롱 무효. 정리." },
+      "targets": [
+        { "id": "LT1", "price": 63000, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [상방롱] T1 63,000 — 1차 반익절. 손절 본절로 이동." },
+        { "id": "LT2", "price": 64500, "close_pct": 0.3, "msg": "🟢 [상방롱] T2 64,500 천장벽 — 반털기." },
+        { "id": "LT3", "price": 68000, "close_pct": 1.0, "msg": "🟢 [상방롱] T3 68,000 — 러너 정리(피보 50%)." }
+      ]
+    },
+    {
+      "name": "쌍바닥 롱",
+      "side": "long",
+      "symbol": "BTCUSDT",
+      "arm_at": { "price": 56500, "dir": "down", "msg": "🟢 [쌍바닥 대기] 56,500 하향 접근 — 전저 55,170 지지 구간. 쓸고 56,000 재탈환+유지 시 반전 롱. (대표님 BOS 확인되면 본진.)" },
+      "ladder": [
+        { "id": "W1", "price": 56000, "mode": "reclaim", "buffer": 50, "hold_sec": 90, "msg": "🟢 [쌍바닥 ①] 56,000 쓸고 재탈환+유지(90초) — 전저 지지 반전확인. 롱 1차(작게). 손절 54,500." },
+        { "id": "W2", "price": 56500, "mode": "reclaim", "buffer": 50, "hold_sec": 90, "msg": "🟢 [쌍바닥 ②] 56,500 재탈환+유지 — 반전 강화(BOS 근접). 롱 본진 추가." }
+      ],
+      "stop": { "price": 54500, "msg": "🛑 [쌍바닥 손절] 54,500 — 스윕저점 이탈, 새 저점. 반전 실패. 롱 정리." },
+      "targets": [
+        { "id": "WT1", "price": 57500, "close_pct": 0.4, "breakeven": true, "msg": "🟢 [쌍바닥] T1 57,500 — 직전 지지→저항. 반익절, 손절 본절로." },
+        { "id": "WT2", "price": 59000, "close_pct": 0.3, "msg": "🟢 [쌍바닥] T2 59,000 — POC 아래. 익절." },
+        { "id": "WT3", "price": 61000, "close_pct": 1.0, "msg": "🟢 [쌍바닥] T3 61,000 — 러너, 레인지 상단." }
+      ]
+    },
+    {
+      "name": "딥스윕 롱",
+      "side": "long",
+      "symbol": "BTCUSDT",
+      "arm_at": { "price": 52000, "dir": "down", "msg": "🟢 [딥스윕 대기] 52,000 하향 접근 — 48~52k 강한 유동성(진짜 바닥 후보). 쓸고 50,000 재탈환+유지 시 반전 롱. (이더 전환 검토 — 베타↑.)" },
+      "ladder": [
+        { "id": "D1", "price": 50000, "mode": "reclaim", "buffer": 50, "hold_sec": 90, "msg": "🟢 [딥스윕 ①] 50,000 쓸고 재탈환+유지(90초) — 딥 반전확인. 롱 1차. 손절 47,500." },
+        { "id": "D2", "price": 51500, "mode": "reclaim", "buffer": 50, "hold_sec": 90, "msg": "🟢 [딥스윕 ②] 51,500 재탈환+유지 — 반전 강화. 롱 본진 추가." }
+      ],
+      "stop": { "price": 47500, "msg": "🛑 [딥스윕 손절] 47,500 — 스윕저점 이탈. 반전 실패. 롱 정리." },
+      "targets": [
+        { "id": "DT1", "price": 53000, "close_pct": 0.4, "breakeven": true, "msg": "🟢 [딥스윕] T1 53,000 — 반익절, 손절 본절로." },
+        { "id": "DT2", "price": 55170, "close_pct": 0.3, "msg": "🟢 [딥스윕] T2 55,170 전저 되돌아봄 — 익절." },
+        { "id": "DT3", "price": 58500, "close_pct": 1.0, "msg": "🟢 [딥스윕] T3 58,500 — 러너." }
+      ]
+    }
+  ]
 }
