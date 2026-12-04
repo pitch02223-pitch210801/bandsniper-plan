@@ -1,0 +1,9 @@
+{
+  "poll_seconds": 1,
+  "execution_mode": "sim",
+  "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
+  "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
+  "_note": "auto-pull source. 비밀(텔레그램 토큰·바이낸스 키)은 서버 로컬에만. 여기엔 거래 레벨만.",
+  "_version": "autopull-init",
+  "plans": []
+}
