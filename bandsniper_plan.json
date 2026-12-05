@@ -4,7 +4,14 @@
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
   "_note": "2026-12-04 양방향 레인지판(약세 레짐). 립숏(반등 매도, 메인) + 딥스윕(바닥 구간재탈환, 간단판). 바닥구간 48,400~50,500 = 매물대(50k 셀프)+피봇(50k/49k/48.4k)+파동(측정 48,400). 상방롱은 레짐플립 감시. 비밀은 서버 secrets.json.",
-  "_version": "autopull-v1205-bidir",
+  "_version": "autopull-v1206-alert",
+  "alerts": [
+    { "id": "UP_47303", "price": 47303, "dir": "up", "cooldown_sec": 600, "msg": "🔔 [알림] 47,303 상향 돌파 — 깨진 주봉 지지 재탈환! 바닥 신호. 반등/롱 검토 자리." },
+    { "id": "UP_45000", "price": 45000, "dir": "up", "cooldown_sec": 600, "msg": "🔔 [알림] 45,000 상향 — 반등 진행 중. 47,303 뚫는지 주시." },
+    { "id": "DN_41689", "price": 41689, "dir": "down", "cooldown_sec": 600, "msg": "🔔 [알림] 41,689 하향 이탈 — 저점 갱신. 다음 다리(40,000) 향함. 관망 유지." },
+    { "id": "DN_40000", "price": 40000, "dir": "down", "cooldown_sec": 600, "msg": "🔔 [알림] 40,000 하향 — 메이저 지지 도달(1.272확장+라운드). 바닥 후보. 쓸고 재탈환 주시." },
+    { "id": "DN_36500", "price": 36500, "dir": "down", "cooldown_sec": 600, "msg": "🔔 [알림] 36,500 하향 — 깊은 캐피출레이션(1.618확장). 극단 바닥 구간." }
+  ],
   "plans": [
     {
       "name": "립숏",
