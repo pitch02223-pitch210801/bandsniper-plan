@@ -1,0 +1,403 @@
+# -*- coding: utf-8 -*-
+"""
+밴드스나이퍼 플랜봇 v1211 — 완전체 (거미줄 독립칸 + 알림 + 달러표시 + 칸크기 + 버그수정)
+v1206 대비 변경:
+  ① 달러 표시 — 진입/익절 메시지에 투입증거금·가용잔고·평가잔고·실현손익(모두 $). 격리 기준.
+  ② 칸별 크기 차등 — 각 rung에 "size"(가중치) 가능. 없으면 균등(하위호환).
+  ③ 상태이월 버그 수정 — 레벨 크게 바뀐 플랜(포지션 없음)은 reload 시 fresh로 재arm.
+     포지션 있는 플랜만 이어받되 감지상태(tagged)는 리셋 → stale 오진입 방지(v1207 44,510 버그).
+v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보존 핫리로드, sim/live, 하트비트, 1초.
+"""
+import json, os, time, csv, datetime, collections
+import requests
+
+BOT_VERSION = "v1211"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = os.path.join(HERE, "bandsniper_plan.json")
+SECRETS = os.path.join(HERE, "secrets.json")
+LOG = os.path.join(HERE, "bandsniper_planbot_log.csv")
+SIMLOG = os.path.join(HERE, "bandsniper_sim_trades.csv")
+HB  = os.path.join(HERE, "watcher_heartbeat.txt")
+STATE = os.path.join(HERE, "plan_state.json")
+
+SECRET_KEYS = ("tg_token", "tg_chat_id")
+
+PRICE_URLS = [
+    "https://fapi.binance.com/fapi/v1/ticker/price?symbol=BTCUSDT",
+    "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+]
+
+def _load_secrets():
+    try:
+        with open(SECRETS, encoding="utf-8") as f: return json.load(f)
+    except Exception:
+        return {}
+
+def load_cfg():
+    with open(CFG, encoding="utf-8") as f:
+        cfg = json.load(f)
+    sec = _load_secrets()
+    for k, v in sec.items():
+        if not cfg.get(k): cfg[k] = v
+    return cfg
+
+def save_cfg(c):
+    out = {k: v for k, v in c.items() if k not in SECRET_KEYS}
+    with open(CFG, "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, indent=2)
+
+def get_price():
+    for u in PRICE_URLS:
+        try:
+            r = requests.get(u, timeout=8)
+            if r.status_code == 200: return float(r.json()["price"])
+        except Exception: pass
+    return None
+
+def tg(cfg, text):
+    tok = cfg.get("tg_token"); chat = cfg.get("tg_chat_id")
+    if not tok or not chat or str(tok).startswith("<"): return False
+    try:
+        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                      data={"chat_id": chat, "text": text}, timeout=8); return True
+    except Exception: return False
+
+def resolve_chat_id(cfg):
+    tok = cfg.get("tg_token")
+    if not tok or str(tok).startswith("<"): return None
+    try:
+        r = requests.get(f"https://api.telegram.org/bot{tok}/getUpdates", timeout=8)
+        for u in reversed(r.json().get("result", [])):
+            m = u.get("message") or u.get("channel_post")
+            if m and m.get("chat", {}).get("id"): return m["chat"]["id"]
+    except Exception: pass
+    return None
+
+def now(): return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+def logrow(path, header, *v):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if new: w.writerow(header)
+        w.writerow(v)
+
+def cross_up(last, px, lvl): return last < lvl <= px
+def cross_dn(last, px, lvl): return last > lvl >= px
+
+def fresh_state(n):
+    return [{"phase": "idle", "idx": 0, "tagged": False, "break_since": None,
+             "fired": [], "sim_open": False, "sim_qty": 0.0, "sim_cost": 0.0,
+             "orig_qty": 0.0, "live_stop_set": False, "tp_done": 0,
+             "stop_price": None, "be_moved": False,
+             "rungs_fired": [], "rung_state": {}} for _ in range(n)]
+
+def merge_state(old_plans, old_state, new_plans):
+    """상태보존 핫리로드 (v1211 버그수정):
+       - 열린 포지션 있는 플랜: 포지션/익절진행은 이어받되, 칸 감지상태(tagged/since)는 리셋
+         → 레벨 바뀌었을 때 stale tagged로 인한 오진입 방지 (v1207 44,510 버그 수정).
+       - 포지션 없는 플랜: 완전 초기화(fresh) → 새 레벨로 arm부터 다시.
+    """
+    old_by_name = {p.get("name"): s for p, s in zip(old_plans, old_state)}
+    fresh = fresh_state(len(new_plans))
+    out = []; kept = []
+    for i, p in enumerate(new_plans):
+        prev = old_by_name.get(p.get("name"))
+        has_pos = bool(prev and (prev.get("sim_open") or prev.get("rungs_fired")
+                                 or prev.get("idx", 0) > 0 or prev.get("fired")))
+        if prev is not None and has_pos:
+            prev.setdefault("rungs_fired", [])
+            prev["rung_state"] = {}          # 감지상태 리셋 (stale tagged 제거)
+            prev["break_since"] = None; prev["tagged"] = False
+            out.append(prev); kept.append(p.get("name"))
+        else:
+            out.append(fresh[i])             # 포지션 없으면 새 레벨로 처음부터
+    return out, kept
+
+def main():
+    cfg = load_cfg()
+    poll = cfg.get("poll_seconds", 1)
+    vg = cfg.get("velocity_guard", {"window_sec": 180, "max_pct": 1.0})
+    plans = cfg.get("plans", [])
+    sim_cfg = cfg.get("simulation", {"enabled": True, "seed_usdt": 1000, "leverage": 10, "max_trades": 6})
+    seed = sim_cfg.get("seed_usdt", 1000); lev = sim_cfg.get("leverage", 10)
+    max_trades = sim_cfg.get("max_trades", 6)
+    exec_mode = cfg.get("execution_mode", "sim")
+
+    bx = None
+    if exec_mode == "live":
+        try:
+            import binance_exec
+            bx = binance_exec.Binance()
+            bal = bx.balance()
+            tg(cfg, f"🔴 LIVE 모드 — 바이낸스 연결됨 ({bx.mode})\nUSDT avail={bal['available'] if bal else '?'}\n⚠️ 실제 주문이 나갑니다.")
+            try: bx.set_leverage(lev)
+            except Exception: pass
+        except Exception as e:
+            exec_mode = "sim"
+            tg(cfg, f"⚠️ LIVE 연결 실패 → sim으로 전환.\n({e})")
+
+    hist = collections.deque()
+    def velocity(px):
+        tcut = time.time() - vg["window_sec"]
+        while hist and hist[0][0] < tcut: hist.popleft()
+        if not hist: return 0.0
+        p0 = hist[0][1]
+        return (px / p0 - 1) * 100 if p0 else 0.0
+
+    pstate = fresh_state(len(plans))
+    sim_trades = 0; sim_total_pnl = 0.0
+    alert_last = {}   # 가격알림: id -> 마지막 발사 시각(쿨다운용)
+
+    def account(px):
+        """현재 계좌 상태(격리): (사용증거금, 가용잔고, 평가잔고, 미실현) 달러."""
+        used = unreal = 0.0
+        for p, s in zip(plans, pstate):
+            if s.get("sim_open") and s.get("sim_qty", 0) > 1e-9:
+                used += s["sim_cost"] / lev
+                avg = s["sim_cost"] / s["sim_qty"]
+                unreal += (px - avg) * s["sim_qty"] if p["side"] == "long" else (avg - px) * s["sim_qty"]
+        return used, seed + sim_total_pnl - used, seed + sim_total_pnl + unreal, unreal
+
+    p0 = get_price()
+    logrow(LOG, ["time","price","event","detail"], now(), p0, "START", f"{len(plans)} plans / mode {exec_mode} / seed {seed} lev {lev}")
+    last = p0 if p0 else 0
+    startup = False; lastres = 0
+    try: cfg_mtime = os.path.getmtime(CFG)
+    except OSError: cfg_mtime = 0
+
+    def fire(name, label, msg, px, extra=""):
+        tg(cfg, f"{msg}{extra}"); logrow(LOG, ["time","price","event","detail"], now(), px, label, f"{msg}{extra}"); print(now(), label, msg)
+
+    def sim_enter(stt, plan, price, size_mult=None):
+        if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
+        notional = seed * lev * size_mult; qty = notional / price
+        margin = notional / lev
+        stt["sim_qty"] += qty; stt["sim_cost"] += price * qty; stt["sim_open"] = True
+        stt["orig_qty"] += qty
+        avg = stt["sim_cost"] / stt["sim_qty"]
+        used, free, equity, unreal = account(price)
+        pos_margin = stt["sim_cost"] / lev
+        tg(cfg, f"🧪[모의] {plan['name']} 진입 @{price:.1f}\n"
+                f"💵 투입증거금 ${margin:,.0f} (명목 ${notional:,.0f}·{lev}x 격리)\n"
+                f"📊 가용잔고 ${free:,.0f} · 평가잔고 ${equity:,.0f} · 누적손익 ${sim_total_pnl:+,.0f}\n"
+                f"(수량 {qty:.4f} · 포지션 증거금 ${pos_margin:,.0f} · 평단 {avg:.1f})")
+        logrow(SIMLOG, ["time","plan","action","price","qty","avg","pnl_usdt","pnl_pct"], now(), plan["name"], "ENTRY", f"{price:.1f}", f"{qty:.4f}", f"{avg:.1f}", "", "")
+
+    def sim_partial(stt, plan, price, reason, close_pct):
+        nonlocal sim_trades, sim_total_pnl
+        if not stt["sim_open"] or stt["sim_qty"] <= 1e-9: return
+        avg = stt["sim_cost"] / stt["sim_qty"]
+        close_qty = min(stt["orig_qty"] * close_pct, stt["sim_qty"])
+        if close_qty <= 1e-9: return
+        pnl = (price - avg) * close_qty if plan["side"] == "long" else (avg - price) * close_qty
+        margin_closed = avg * close_qty / lev
+        pct = pnl / margin_closed * 100 if margin_closed > 1e-9 else 0.0   # 증거금 대비 수익률(레버 반영)
+        sim_total_pnl += pnl
+        orig = stt["orig_qty"] if stt["orig_qty"] > 1e-9 else (close_qty + stt["sim_qty"])
+        stt["sim_qty"] -= close_qty; stt["sim_cost"] -= avg * close_qty
+        icon = "✅" if pnl >= 0 else "🛑"
+        remain = stt["sim_qty"]; full = remain <= 1e-9
+        if full: stt["sim_open"] = False; stt["sim_qty"] = 0.0; stt["sim_cost"] = 0.0; sim_trades += 1
+        used, free, equity, unreal = account(price)
+        remain_txt = "전량청산" if full else f"잔여 {remain/orig*100:.0f}%"
+        tg(cfg, f"🧪[모의] {plan['name']} {reason} @{price:.1f} ({close_pct*100:.0f}%)\n"
+                f"{icon} 실현손익 ${pnl:+,.0f} ({pct:+.1f}%)\n"
+                f"📊 평가잔고 ${equity:,.0f} · 누적손익 ${sim_total_pnl:+,.0f} · 가용 ${free:,.0f} · {remain_txt}")
+        logrow(SIMLOG, ["time","plan","action","price","qty","avg","pnl_usdt","pnl_pct"], now(), plan["name"], reason, f"{price:.1f}", f"{close_qty:.4f}", f"{avg:.1f}", f"{pnl:.2f}", f"{pct:.2f}")
+        if full and sim_trades >= max_trades:
+            tg(cfg, f"🏁[모의] {max_trades}건 완료. 총손익 ${sim_total_pnl:+,.0f} USDT. 결과 보고 실거래 결정.")
+
+    def live_enter(stt, plan, price, size_mult=None):
+        if not bx: return
+        if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
+        side = "SELL" if plan["side"] == "short" else "BUY"
+        notional = seed * lev * size_mult; qty = notional / price
+        margin = notional / lev
+        try:
+            bx.place_limit(side, qty, price)
+            tg(cfg, f"🔴[LIVE] {plan['name']} 진입 {side} @{price:.1f}\n💵 증거금 ${margin:,.0f} (명목 ${notional:,.0f}·{lev}x) 수량 {qty:.4f}")
+        except Exception as e:
+            tg(cfg, f"❌[LIVE] 진입주문 실패 {plan['name']}: {e}")
+        if not stt["live_stop_set"]:
+            close = "BUY" if plan["side"] == "short" else "SELL"
+            try:
+                bx.place_stop_market(close, plan["stop"]["price"], close_position=True)
+                stt["live_stop_set"] = True
+                tg(cfg, f"🔴[LIVE] {plan['name']} 손절 세팅 @{plan['stop']['price']}")
+            except Exception as e:
+                tg(cfg, f"❌[LIVE] 손절 세팅 실패: {e}")
+
+    def live_partial(stt, plan, tprice, close_pct):
+        if not bx: return
+        close = "BUY" if plan["side"] == "short" else "SELL"
+        try:
+            pos = bx.positions()
+            amt = abs(pos[0]["amount"]) if pos else 0
+            if amt > 0:
+                part = amt * close_pct
+                bx.place_market(close, part, reduce_only=True)
+                stt["tp_done"] += 1
+                tg(cfg, f"🔴[LIVE] {plan['name']} 부분익절 {part:.4f} @~{tprice}")
+        except Exception as e:
+            tg(cfg, f"❌[LIVE] 익절 실패: {e}")
+
+    def live_move_stop_breakeven(stt, plan):
+        if not bx: return
+        try:
+            pos = bx.positions()
+            avg = pos[0]["entry"] if pos else None
+            if avg:
+                close = "BUY" if plan["side"] == "short" else "SELL"
+                bx.cancel_stops()
+                bx.place_stop_market(close, round(avg, 1), close_position=True)
+                tg(cfg, f"🔴[LIVE] {plan['name']} 손절 → 본절 이동 @{avg:.1f}")
+        except Exception as e:
+            tg(cfg, f"❌[LIVE] 본절 이동 실패: {e}")
+
+    while True:
+        px = get_price()
+        if px is None: time.sleep(poll); continue
+        try: open(HB, "w").write(now() + f"  {px:.1f}  [{exec_mode}] sim {sim_trades}/{max_trades} pnl{sim_total_pnl:+.1f}  " + " | ".join(f"{p['name'][:8]}:{s['phase']}" for p, s in zip(plans, pstate)))
+        except Exception: pass
+        hist.append((time.time(), px)); v = velocity(px)
+
+        # ---- 핫리로드 (상태보존) ----
+        try: m = os.path.getmtime(CFG)
+        except OSError: m = cfg_mtime
+        if m != cfg_mtime:
+            try:
+                newcfg = load_cfg()
+                newplans = newcfg.get("plans", [])
+                pstate, kept = merge_state(plans, pstate, newplans)
+                plans = newplans
+                vg = newcfg.get("velocity_guard", vg)
+                poll = newcfg.get("poll_seconds", poll)
+                for k in SECRET_KEYS:
+                    if newcfg.get(k): cfg[k] = newcfg[k]
+                last = px; cfg_mtime = m
+                nm = " / ".join(p["name"] for p in plans) if plans else "없음"
+                keptmsg = f"\n유지된 포지션: {', '.join(kept)}" if kept else ""
+                tg(cfg, f"🔄 플랜 갱신 반영 ({len(plans)}개) — 현재가 {px:.1f}\n플랜: {nm}{keptmsg}")
+                logrow(LOG, ["time","price","event","detail"], now(), px, "RELOAD", f"{len(plans)} plans / kept {kept}")
+            except Exception as e:
+                print(now(), "reload skip", e)
+
+        if not cfg.get("tg_chat_id") and time.time() - lastres > 10:
+            lastres = time.time(); cid = resolve_chat_id(cfg)
+            if cid: cfg["tg_chat_id"] = cid; save_cfg(cfg)
+        if cfg.get("tg_chat_id") and not startup:
+            names = " / ".join(p["name"] for p in plans) if plans else "없음"
+            tag = "🔴 LIVE(실주문)" if exec_mode == "live" else "🧪 모의(실주문 없음)"
+            if tg(cfg, f"🟢 플랜봇 시작 [{tag}] {BOT_VERSION} 완전체(거미줄+알림+달러+칸크기)\n현재가 {px:.1f}\n시드 ${seed:,.0f} · 레버 {lev}x 격리 · 검증 {max_trades}건\n플랜: {names}"):
+                startup = True; logrow(LOG, ["time","price","event","detail"], now(), px, "TG_CONNECTED", exec_mode)
+
+        for plan, stt in zip(plans, pstate):
+            side = plan["side"]; up = (side == "short")
+            arm = plan["arm_at"]; ladder = plan["ladder"]; stop = plan["stop"]; targets = plan["targets"]
+
+            if stt["phase"] == "idle":
+                arm_dir = arm.get("dir") or ("up" if up else "down")
+                armhit = cross_up(last, px, arm["price"]) if arm_dir == "up" else cross_dn(last, px, arm["price"])
+                if armhit:
+                    warn = "\n⚠️ 급등/급락 속도 — 확인 전 보류" if abs(v) >= vg["max_pct"] else ""
+                    fire(plan["name"], "ARM", arm["msg"], px, warn); stt["phase"] = "laddering"
+
+            elif stt["phase"] == "laddering":
+                # 구조 호환 + 구버전 idx 마이그레이션
+                stt.setdefault("rungs_fired", [])
+                stt.setdefault("rung_state", {})
+                if stt["idx"] > 0 and not stt["rungs_fired"]:
+                    stt["rungs_fired"] = list(range(stt["idx"]))
+
+                # ---- 구간 거미줄: 각 칸 "독립" 진입 (exit 터지기 전까지) ----
+                if not stt["fired"]:
+                    for ri, rung in enumerate(ladder):
+                        if ri in stt["rungs_fired"]: continue
+                        rs = stt["rung_state"].setdefault(str(ri), {"tagged": False, "since": None})
+                        mode = rung.get("mode") or rung.get("confirm") or "break"
+                        buf = rung.get("buffer", 0); hold = rung.get("hold_sec", 0)
+                        filled = False; fill_px = rung["price"]
+                        if mode == "break":
+                            beyond = (px <= rung["price"] - buf) if up else (px >= rung["price"] + buf)
+                            if beyond:
+                                if rs["since"] is None: rs["since"] = time.time()
+                                if time.time() - rs["since"] >= hold: filled = True; fill_px = px
+                            else:
+                                rs["since"] = None
+                        elif mode == "reject":
+                            if px >= rung["price"]: rs["tagged"] = True; rs["since"] = None
+                            if rs["tagged"]:
+                                if px < rung["price"] - buf:
+                                    if rs["since"] is None: rs["since"] = time.time()
+                                    if time.time() - rs["since"] >= hold: filled = True; fill_px = px
+                                else:
+                                    rs["since"] = None
+                        elif mode == "reclaim":
+                            if px <= rung["price"]: rs["tagged"] = True; rs["since"] = None
+                            if rs["tagged"]:
+                                if px > rung["price"] + buf:
+                                    if rs["since"] is None: rs["since"] = time.time()
+                                    if time.time() - rs["since"] >= hold: filled = True; fill_px = px
+                                else:
+                                    rs["since"] = None
+                        if filled:
+                            warn = "\n⚠️ (직전 급등/급락 — 신중)" if abs(v) >= vg["max_pct"] else ""
+                            fire(plan["name"], rung["id"], rung["msg"], px, warn)
+                            total_w = sum(r.get("size", 1.0) for r in ladder) or 1.0
+                            smult = rung.get("size", 1.0) / total_w
+                            if exec_mode == "sim" and sim_cfg.get("enabled", True) and sim_trades < max_trades:
+                                sim_enter(stt, plan, fill_px, smult)
+                            elif exec_mode == "live":
+                                live_enter(stt, plan, fill_px, smult)
+                            stt["rungs_fired"].append(ri); stt["idx"] += 1
+
+                # ---- 진입 1회 이상이면 손절/익절 관리(블렌디드 포지션) ----
+                if stt["idx"] >= 1:
+                    eff_stop = stt["stop_price"] if stt["stop_price"] is not None else stop["price"]
+                    s_hit = cross_up(last, px, eff_stop) if up else cross_dn(last, px, eff_stop)
+                    if "stop" not in stt["fired"] and s_hit:
+                        lab = "본절" if stt["be_moved"] else "손절"
+                        fire(plan["name"], "STOP", stop["msg"] if not stt["be_moved"] else f"🟡 [{plan['name']}] 본절 스탑 터치 @{eff_stop} — 남은 물량 정리.", px)
+                        stt["fired"].append("stop")
+                        if exec_mode == "sim": sim_partial(stt, plan, eff_stop, lab, 1.0)
+                        stt["phase"] = "done"
+                    for t in targets:
+                        if t["id"] in stt["fired"]: continue
+                        t_hit = cross_dn(last, px, t["price"]) if up else cross_up(last, px, t["price"])
+                        if t_hit:
+                            fire(plan["name"], t["id"], t["msg"], px); stt["fired"].append(t["id"])
+                            cp = t.get("close_pct", 1.0)
+                            if exec_mode == "sim" and stt["sim_open"]:
+                                sim_partial(stt, plan, t["price"], "부분익절", cp)
+                            elif exec_mode == "live":
+                                live_partial(stt, plan, t["price"], cp)
+                            if t.get("breakeven") and not stt["be_moved"] and stt["sim_qty"] > 1e-9:
+                                avg = stt["sim_cost"] / stt["sim_qty"] if stt["sim_qty"] > 1e-9 else None
+                                if avg:
+                                    stt["stop_price"] = round(avg, 1); stt["be_moved"] = True
+                                    tg(cfg, f"🟡 [{plan['name']}] 1차 익절 완료 → 손절을 본절(평단 {avg:.1f})로 이동. 이제 공짜 포지션.")
+                                if exec_mode == "live": live_move_stop_breakeven(stt, plan)
+
+        # ---- 가격 알림 (레벨 크로스 시 텔레그램, 플랜과 독립) ----
+        for al in cfg.get("alerts", []):
+            try:
+                lvl = float(al["price"]); d = al.get("dir", "up")
+                aid = al.get("id") or f"{lvl}:{d}"
+                hit = cross_up(last, px, lvl) if d == "up" else cross_dn(last, px, lvl)
+                if hit:
+                    cd = al.get("cooldown_sec", 300)
+                    if time.time() - alert_last.get(aid, 0) >= cd:
+                        arrow = "상향" if d == "up" else "하향"
+                        msg = al.get("msg") or f"🔔 {lvl:.0f} {arrow} 도달 — 현재 {px:.1f}"
+                        tg(cfg, msg)
+                        logrow(LOG, ["time","price","event","detail"], now(), px, "ALERT", f"{aid} / {msg}")
+                        alert_last[aid] = time.time()
+            except Exception as e:
+                print(now(), "alert skip", e)
+
+        last = px
+        try: open(STATE, "w").write(json.dumps(pstate, ensure_ascii=False))
+        except Exception: pass
+        time.sleep(poll)
+
+if __name__ == "__main__":
+    main()
