@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1216"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1217"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -437,6 +437,21 @@ def main():
                             # 지정가(터치): 레벨 도달 즉시 체결 — hold/재탈환 대기 없음. 빠른 V 바닥 와이어.
                             if (px >= rung["price"]) if up else (px <= rung["price"]):
                                 filled = True; fill_px = rung["price"]
+                        elif mode == "retest":
+                            # 돌파 후 눌림 재확인(추격 방지): 레벨 돌파→레벨로 눌림→레벨 유지 시 진입.
+                            # 레벨 다시 잃으면 가짜돌파로 보고 리셋(안 들어감).
+                            broke = (px >= rung["price"] + buf) if not up else (px <= rung["price"] - buf)
+                            if broke: rs["broken"] = True
+                            if rs.get("broken"):
+                                held = (px >= rung["price"]) if not up else (px <= rung["price"])     # 레벨 사수
+                                pulled = (px <= rung["price"] + buf) if not up else (px >= rung["price"] - buf)  # 눌림(레벨 근처 복귀)
+                                if not held:
+                                    rs["broken"] = False; rs["since"] = None                          # 가짜돌파 — 리셋
+                                elif pulled:
+                                    if rs["since"] is None: rs["since"] = time.time()
+                                    if time.time() - rs["since"] >= hold: filled = True; fill_px = px
+                                else:
+                                    rs["since"] = None                                                # 아직 눌림 안 옴 — 대기
                         if filled:
                             warn = "" if mode == "touch" else ("\n⚠️ (직전 급등/급락 — 신중)" if abs(v) >= vg["max_pct"] else "")
                             fire(plan["name"], rung["id"], rung["msg"], px, warn)
