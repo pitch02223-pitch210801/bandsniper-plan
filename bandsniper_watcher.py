@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1214"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1215"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -267,13 +267,14 @@ def main():
             tg(cfg, f"❌[LIVE] 진입주문 실패 {plan['name']}: {e}")
         if not stt["live_stop_set"]:
             close = "BUY" if plan["side"] == "short" else "SELL"
-            try:
+            stt["live_stop_set"] = True
+            try:   # 거래소 손절 best-effort (이 계정은 -4120으로 거부될 수 있음)
                 r = bx.place_stop_market(close, plan["stop"]["price"], position_side=ps, close_position=True)
-                stt["live_stop_set"] = True
                 stt["live_stop_id"] = (r or {}).get("orderId")
-                tg(cfg, f"🔴[LIVE] {plan['name']} 손절 세팅 @{plan['stop']['price']}")
+                tg(cfg, f"🔴[LIVE] {plan['name']} 거래소 손절 세팅 @{plan['stop']['price']}")
             except Exception as e:
-                tg(cfg, f"❌[LIVE] 손절 세팅 실패: {e}")
+                print(now(), "hw stop skip", e)
+                tg(cfg, f"🛡️[LIVE] {plan['name']} 봇 감시 손절 가동 @{plan['stop']['price']} (거래소 손절 미지원 → 봇이 직접 지킴)")
 
     def live_partial(stt, plan, tprice, close_pct):
         if not bx: return
@@ -291,21 +292,40 @@ def main():
             tg(cfg, f"❌[LIVE] 익절 실패: {e}")
 
     def live_move_stop_breakeven(stt, plan):
+        # 소프트웨어 손절선(stop_price)은 호출 전 이미 본절로 이동됨. 여기선 거래소 손절만 best-effort 갱신.
         if not bx: return
         ps = _ps_of(plan)
         try:
             pos = _mypos(plan)
             avg = pos[0]["entry"] if pos else None
-            if avg:
+            if avg and stt.get("live_stop_id"):
                 close = "BUY" if plan["side"] == "short" else "SELL"
-                if stt.get("live_stop_id"):   # 이 플랜 손절만 개별 취소(전체 취소 아님)
-                    try: bx.cancel_order(stt["live_stop_id"])
-                    except Exception: pass
-                r = bx.place_stop_market(close, round(avg, 1), position_side=ps, close_position=True)
-                stt["live_stop_id"] = (r or {}).get("orderId")
-                tg(cfg, f"🔴[LIVE] {plan['name']} 손절 → 본절 이동 @{avg:.1f}")
+                try: bx.cancel_order(stt["live_stop_id"])
+                except Exception: pass
+                try:
+                    r = bx.place_stop_market(close, round(avg, 1), position_side=ps, close_position=True)
+                    stt["live_stop_id"] = (r or {}).get("orderId")
+                except Exception as e:
+                    print(now(), "hw be-stop skip", e)
         except Exception as e:
-            tg(cfg, f"❌[LIVE] 본절 이동 실패: {e}")
+            print(now(), "be move skip", e)
+
+    def live_close_all(stt, plan):
+        """소프트웨어 손절: 봇이 가격 감시로 손절선 닿으면 시장가 전량 청산 (거래소 손절 대체)."""
+        if not bx: return
+        ps = _ps_of(plan)
+        close = "BUY" if plan["side"] == "short" else "SELL"
+        try:
+            pos = _mypos(plan)
+            if pos and abs(pos[0]["amount"]) > 1e-9:
+                amt = abs(pos[0]["amount"])
+                bx.place_market(close, amt, position_side=ps)
+                tg(cfg, f"🛑[LIVE] {plan['name']} 손절 청산(시장가) {amt:.4f}")
+            if stt.get("live_stop_id"):
+                try: bx.cancel_order(stt["live_stop_id"])
+                except Exception: pass
+        except Exception as e:
+            tg(cfg, f"❌[LIVE] 손절 청산 실패: {e}")
 
     while True:
         px = get_price()
@@ -412,12 +432,13 @@ def main():
                 # ---- 진입 1회 이상이면 손절/익절 관리(블렌디드 포지션) ----
                 if stt["idx"] >= 1:
                     eff_stop = stt["stop_price"] if stt["stop_price"] is not None else stop["price"]
-                    s_hit = cross_up(last, px, eff_stop) if up else cross_dn(last, px, eff_stop)
+                    s_hit = (px >= eff_stop) if up else (px <= eff_stop)   # 절대레벨 손절(갭·재시작도 커버)
                     if "stop" not in stt["fired"] and s_hit:
                         lab = "본절" if stt["be_moved"] else "손절"
                         fire(plan["name"], "STOP", stop["msg"] if not stt["be_moved"] else f"🟡 [{plan['name']}] 본절 스탑 터치 @{eff_stop} — 남은 물량 정리.", px)
                         stt["fired"].append("stop")
                         if exec_mode == "sim": sim_partial(stt, plan, eff_stop, lab, 1.0)
+                        elif exec_mode == "live": live_close_all(stt, plan)   # 소프트웨어 손절 청산
                         stt["phase"] = "done"
                     for t in targets:
                         if t["id"] in stt["fired"]: continue
