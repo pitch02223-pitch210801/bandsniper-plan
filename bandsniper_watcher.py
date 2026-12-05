@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1215"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1216"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -197,6 +197,25 @@ def main():
                 unreal += (px - avg) * s["sim_qty"] if p["side"] == "long" else (avg - px) * s["sim_qty"]
         return used, seed + sim_total_pnl - used, seed + sim_total_pnl + unreal, unreal
 
+    def plan_total_notional(plan):
+        """손익비 사이징: risk_pct 있으면 '풀로드(모든 칸) 손절 시 손실 = risk_pct×seed'가 되도록
+           총 명목을 역산. 손절 거리가 짧으면 더 크게, 멀면 더 작게 자동조절.
+           없으면 기존 방식(seed×lev×risk_mult) — 하위호환."""
+        rp = plan.get("risk_pct")
+        if not rp:
+            return seed * lev * plan.get("risk_mult", 1.0)
+        stop = plan["stop"]["price"]; ld = plan["ladder"]
+        tw = sum(r.get("size", 1.0) for r in ld) or 1.0
+        denom = 0.0
+        for r in ld:
+            w = r.get("size", 1.0) / tw
+            lf = (r["price"] - stop) / r["price"] if plan["side"] == "long" else (stop - r["price"]) / r["price"]
+            denom += w * max(lf, 0.0)
+        if denom <= 1e-9:
+            return seed * lev * plan.get("risk_mult", 1.0)
+        n = (rp * seed) / denom
+        return min(n, seed * lev)   # 마진 상한: 풀시드(seed×lev) 이상 못 씀. 손절 너무 좁으면 위험은 20% 미만으로.
+
     p0 = get_price()
     logrow(LOG, ["time","price","event","detail"], now(), p0, "START", f"{len(plans)} plans / mode {exec_mode} / seed {seed} lev {lev}")
     last = p0 if p0 else 0
@@ -209,7 +228,7 @@ def main():
 
     def sim_enter(stt, plan, price, size_mult=None):
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
-        notional = seed * lev * size_mult * plan.get("risk_mult", 1.0); qty = notional / price
+        notional = plan_total_notional(plan) * size_mult; qty = notional / price
         margin = notional / lev
         stt["sim_qty"] += qty; stt["sim_cost"] += price * qty; stt["sim_open"] = True
         stt["orig_qty"] += qty
@@ -258,7 +277,7 @@ def main():
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
         ps = _ps_of(plan)
         side = "SELL" if plan["side"] == "short" else "BUY"
-        notional = seed * lev * size_mult * plan.get("risk_mult", 1.0); qty = notional / price
+        notional = plan_total_notional(plan) * size_mult; qty = notional / price
         margin = notional / lev
         try:
             bx.place_limit(side, qty, price, position_side=ps)
