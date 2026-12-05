@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1213"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1214"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -39,7 +39,27 @@ def load_cfg():
     sec = _load_secrets()
     for k, v in sec.items():
         if not cfg.get(k): cfg[k] = v
+    # ★ 로컬 라이브 스위치 (live_switch.json) — auto-pull이 못 건드림.
+    #   execution_mode/seed/leverage 를 여기서 오버라이드 → 깃허브 plan.json(sim)에 안 풀림.
+    try:
+        sw = os.path.join(HERE, "live_switch.json")
+        if os.path.exists(sw):
+            with open(sw, encoding="utf-8") as f:
+                s = json.load(f)
+            if s.get("execution_mode"):
+                cfg["execution_mode"] = s["execution_mode"]
+            sim = cfg.setdefault("simulation", {"enabled": True})
+            if s.get("seed_usdt") is not None:
+                sim["seed_usdt"] = s["seed_usdt"]
+            if s.get("leverage") is not None:
+                sim["leverage"] = s["leverage"]
+    except Exception as e:
+        print(now_safe(), "live_switch skip", e)
     return cfg
+
+def now_safe():
+    try: return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    except Exception: return "?"
 
 def save_cfg(c):
     out = {k: v for k, v in c.items() if k not in SECRET_KEYS}
@@ -86,7 +106,7 @@ def cross_dn(last, px, lvl): return last > lvl >= px
 def fresh_state(n):
     return [{"phase": "idle", "idx": 0, "tagged": False, "break_since": None,
              "fired": [], "sim_open": False, "sim_qty": 0.0, "sim_cost": 0.0,
-             "orig_qty": 0.0, "live_stop_set": False, "tp_done": 0,
+             "orig_qty": 0.0, "live_stop_set": False, "live_stop_id": None, "tp_done": 0,
              "stop_price": None, "be_moved": False,
              "rungs_fired": [], "rung_state": {}} for _ in range(n)]
 
@@ -154,11 +174,16 @@ def main():
             if isinstance(saved, list):   # 구버전 포맷(순수 리스트) 호환
                 saved = {"pstate": saved, "plan_names": [p.get("name") for p in plans]}
             if isinstance(saved, dict) and saved.get("pstate"):
-                sv_names = saved.get("plan_names") or [p.get("name") for p in plans]
-                sv_plans = [{"name": n} for n in sv_names]
-                pstate, recovered_names = merge_state(sv_plans, saved["pstate"], plans)
-                sim_trades = int(saved.get("sim_trades", 0))
-                sim_total_pnl = float(saved.get("sim_total_pnl", 0.0))
+                # ★ 모드가드: 저장상태의 모드가 지금과 다르면(sim↔live) 복구 안 함 → fresh.
+                #   가짜(sim) 포지션이 실제(live)로, 또는 그 반대로 혼입되는 걸 원천 차단.
+                if saved.get("mode") and saved.get("mode") != exec_mode:
+                    print(now(), f"mode changed {saved.get('mode')}->{exec_mode}, fresh start (no recover)")
+                else:
+                    sv_names = saved.get("plan_names") or [p.get("name") for p in plans]
+                    sv_plans = [{"name": n} for n in sv_names]
+                    pstate, recovered_names = merge_state(sv_plans, saved["pstate"], plans)
+                    sim_trades = int(saved.get("sim_trades", 0))
+                    sim_total_pnl = float(saved.get("sim_total_pnl", 0.0))
     except Exception as e:
         print(now(), "state recover skip", e)
 
@@ -221,35 +246,45 @@ def main():
         if full and sim_trades >= max_trades:
             tg(cfg, f"🏁[모의] {max_trades}건 완료. 총손익 ${sim_total_pnl:+,.0f} USDT. 결과 보고 실거래 결정.")
 
+    def _ps_of(plan):   # 헤지 positionSide: long플랜=LONG, short플랜=SHORT (진입이든 청산이든 동일)
+        return "LONG" if plan["side"] == "long" else "SHORT"
+
+    def _mypos(plan):   # 이 플랜 방향의 실제 포지션만 선택 (헤지는 양방향 공존하므로)
+        ps = _ps_of(plan)
+        return [p for p in bx.positions() if (not bx.hedge()) or p.get("positionSide") == ps]
+
     def live_enter(stt, plan, price, size_mult=None):
         if not bx: return
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
+        ps = _ps_of(plan)
         side = "SELL" if plan["side"] == "short" else "BUY"
         notional = seed * lev * size_mult * plan.get("risk_mult", 1.0); qty = notional / price
         margin = notional / lev
         try:
-            bx.place_limit(side, qty, price)
-            tg(cfg, f"🔴[LIVE] {plan['name']} 진입 {side} @{price:.1f}\n💵 증거금 ${margin:,.0f} (명목 ${notional:,.0f}·{lev}x) 수량 {qty:.4f}")
+            bx.place_limit(side, qty, price, position_side=ps)
+            tg(cfg, f"🔴[LIVE] {plan['name']} 진입 {side}/{ps} @{price:.1f}\n💵 증거금 ${margin:,.0f} (명목 ${notional:,.0f}·{lev}x) 수량 {qty:.4f}")
         except Exception as e:
             tg(cfg, f"❌[LIVE] 진입주문 실패 {plan['name']}: {e}")
         if not stt["live_stop_set"]:
             close = "BUY" if plan["side"] == "short" else "SELL"
             try:
-                bx.place_stop_market(close, plan["stop"]["price"], close_position=True)
+                r = bx.place_stop_market(close, plan["stop"]["price"], position_side=ps, close_position=True)
                 stt["live_stop_set"] = True
+                stt["live_stop_id"] = (r or {}).get("orderId")
                 tg(cfg, f"🔴[LIVE] {plan['name']} 손절 세팅 @{plan['stop']['price']}")
             except Exception as e:
                 tg(cfg, f"❌[LIVE] 손절 세팅 실패: {e}")
 
     def live_partial(stt, plan, tprice, close_pct):
         if not bx: return
+        ps = _ps_of(plan)
         close = "BUY" if plan["side"] == "short" else "SELL"
         try:
-            pos = bx.positions()
+            pos = _mypos(plan)
             amt = abs(pos[0]["amount"]) if pos else 0
             if amt > 0:
                 part = amt * close_pct
-                bx.place_market(close, part, reduce_only=True)
+                bx.place_market(close, part, position_side=ps)   # 헤지: reduceOnly 대신 positionSide
                 stt["tp_done"] += 1
                 tg(cfg, f"🔴[LIVE] {plan['name']} 부분익절 {part:.4f} @~{tprice}")
         except Exception as e:
@@ -257,13 +292,17 @@ def main():
 
     def live_move_stop_breakeven(stt, plan):
         if not bx: return
+        ps = _ps_of(plan)
         try:
-            pos = bx.positions()
+            pos = _mypos(plan)
             avg = pos[0]["entry"] if pos else None
             if avg:
                 close = "BUY" if plan["side"] == "short" else "SELL"
-                bx.cancel_stops()
-                bx.place_stop_market(close, round(avg, 1), close_position=True)
+                if stt.get("live_stop_id"):   # 이 플랜 손절만 개별 취소(전체 취소 아님)
+                    try: bx.cancel_order(stt["live_stop_id"])
+                    except Exception: pass
+                r = bx.place_stop_market(close, round(avg, 1), position_side=ps, close_position=True)
+                stt["live_stop_id"] = (r or {}).get("orderId")
                 tg(cfg, f"🔴[LIVE] {plan['name']} 손절 → 본절 이동 @{avg:.1f}")
         except Exception as e:
             tg(cfg, f"❌[LIVE] 본절 이동 실패: {e}")
@@ -417,7 +456,7 @@ def main():
         last = px
         try: open(STATE, "w").write(json.dumps({"plan_names": [p.get("name") for p in plans],
                                                  "pstate": pstate, "sim_trades": sim_trades,
-                                                 "sim_total_pnl": sim_total_pnl}, ensure_ascii=False))
+                                                 "sim_total_pnl": sim_total_pnl, "mode": exec_mode}, ensure_ascii=False))
         except Exception: pass
         time.sleep(poll)
 
