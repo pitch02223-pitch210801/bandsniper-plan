@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1212"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1213"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -146,6 +146,21 @@ def main():
     pstate = fresh_state(len(plans))
     sim_trades = 0; sim_total_pnl = 0.0
     alert_last = {}   # 가격알림: id -> 마지막 발사 시각(쿨다운용)
+    recovered_names = []
+    # ---- 재시작 복구: 저장된 상태가 있으면 열린 포지션/누적손익 이어받기 (코드 재배포·재부팅 대비) ----
+    try:
+        if os.path.exists(STATE):
+            with open(STATE, encoding="utf-8") as f: saved = json.load(f)
+            if isinstance(saved, list):   # 구버전 포맷(순수 리스트) 호환
+                saved = {"pstate": saved, "plan_names": [p.get("name") for p in plans]}
+            if isinstance(saved, dict) and saved.get("pstate"):
+                sv_names = saved.get("plan_names") or [p.get("name") for p in plans]
+                sv_plans = [{"name": n} for n in sv_names]
+                pstate, recovered_names = merge_state(sv_plans, saved["pstate"], plans)
+                sim_trades = int(saved.get("sim_trades", 0))
+                sim_total_pnl = float(saved.get("sim_total_pnl", 0.0))
+    except Exception as e:
+        print(now(), "state recover skip", e)
 
     def account(px):
         """현재 계좌 상태(격리): (사용증거금, 가용잔고, 평가잔고, 미실현) 달러."""
@@ -169,7 +184,7 @@ def main():
 
     def sim_enter(stt, plan, price, size_mult=None):
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
-        notional = seed * lev * size_mult; qty = notional / price
+        notional = seed * lev * size_mult * plan.get("risk_mult", 1.0); qty = notional / price
         margin = notional / lev
         stt["sim_qty"] += qty; stt["sim_cost"] += price * qty; stt["sim_open"] = True
         stt["orig_qty"] += qty
@@ -210,7 +225,7 @@ def main():
         if not bx: return
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
         side = "SELL" if plan["side"] == "short" else "BUY"
-        notional = seed * lev * size_mult; qty = notional / price
+        notional = seed * lev * size_mult * plan.get("risk_mult", 1.0); qty = notional / price
         margin = notional / lev
         try:
             bx.place_limit(side, qty, price)
@@ -287,7 +302,8 @@ def main():
         if cfg.get("tg_chat_id") and not startup:
             names = " / ".join(p["name"] for p in plans) if plans else "없음"
             tag = "🔴 LIVE(실주문)" if exec_mode == "live" else "🧪 모의(실주문 없음)"
-            if tg(cfg, f"🟢 플랜봇 시작 [{tag}] {BOT_VERSION} 완전체(거미줄+알림+달러+칸크기)\n현재가 {px:.1f}\n시드 ${seed:,.0f} · 레버 {lev}x 격리 · 검증 {max_trades}건\n플랜: {names}"):
+            recmsg = f"\n♻️ 복구된 포지션: {', '.join(recovered_names)} (누적손익 ${sim_total_pnl:+,.0f})" if recovered_names else ""
+            if tg(cfg, f"🟢 플랜봇 시작 [{tag}] {BOT_VERSION} 완전체(거미줄+터치+알림+달러+복구)\n현재가 {px:.1f}\n시드 ${seed:,.0f} · 레버 {lev}x 격리 · 검증 {max_trades}건\n플랜: {names}{recmsg}"):
                 startup = True; logrow(LOG, ["time","price","event","detail"], now(), px, "TG_CONNECTED", exec_mode)
 
         for plan, stt in zip(plans, pstate):
@@ -339,8 +355,12 @@ def main():
                                     if time.time() - rs["since"] >= hold: filled = True; fill_px = px
                                 else:
                                     rs["since"] = None
+                        elif mode == "touch":
+                            # 지정가(터치): 레벨 도달 즉시 체결 — hold/재탈환 대기 없음. 빠른 V 바닥 와이어.
+                            if (px >= rung["price"]) if up else (px <= rung["price"]):
+                                filled = True; fill_px = rung["price"]
                         if filled:
-                            warn = "\n⚠️ (직전 급등/급락 — 신중)" if abs(v) >= vg["max_pct"] else ""
+                            warn = "" if mode == "touch" else ("\n⚠️ (직전 급등/급락 — 신중)" if abs(v) >= vg["max_pct"] else "")
                             fire(plan["name"], rung["id"], rung["msg"], px, warn)
                             total_w = sum(r.get("size", 1.0) for r in ladder) or 1.0
                             smult = rung.get("size", 1.0) / total_w
@@ -395,7 +415,9 @@ def main():
                 print(now(), "alert skip", e)
 
         last = px
-        try: open(STATE, "w").write(json.dumps(pstate, ensure_ascii=False))
+        try: open(STATE, "w").write(json.dumps({"plan_names": [p.get("name") for p in plans],
+                                                 "pstate": pstate, "sim_trades": sim_trades,
+                                                 "sim_total_pnl": sim_total_pnl}, ensure_ascii=False))
         except Exception: pass
         time.sleep(poll)
 
