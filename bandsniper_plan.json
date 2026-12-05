@@ -4,7 +4,7 @@
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
   "_note": "2026-12-05 파동 ⑤파 시나리오판. 현재 ~44,200(무기한 BTCUSDT.P). 수렴삼각형 쓰러스트 = 마지막 다리, ⑤파로 38~40k 한 번 더 하락 예상 후 반전. 립숏=반등거부 매도(46.8~47.3k, 추격금지), 딥스윕롱=38~40k 바닥 재탈환, 바닥확인롱=48.4k 돌파시 반전. 47,303=주봉지지=숏/롱 분기선. 비밀은 서버 secrets.json.",
-  "_version": "autopull-v1207-wave5",
+  "_version": "autopull-v1208-reset",
   "alerts": [
     { "id": "UP_47303", "price": 47303, "dir": "up", "cooldown_sec": 600, "msg": "🔔 [알림] 47,303 상향 돌파 — 깨진 주봉 지지 재탈환! 바닥 신호. 숏 논리 약화, 롱 전환 검토." },
     { "id": "UP_46000", "price": 46000, "dir": "up", "cooldown_sec": 600, "msg": "🔔 [알림] 46,000 상향 — 반등이 립숏존(46.8~47.3k) 접근 중. 숏 준비 구간." },
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "딥스윕 롱",
+      "name": "딥스윕롱 ⑤파",
       "side": "long",
       "symbol": "BTCUSDT",
       "arm_at": { "price": 41000, "dir": "down", "msg": "🎯 [딥스윕 대기] 41,000 하향 접근 — 바닥구간 38~40k 진입. 쓸고 재탈환하면 롱(구간 거미줄)." },
