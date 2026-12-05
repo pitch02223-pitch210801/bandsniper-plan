@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1217"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1218"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -167,6 +167,7 @@ def main():
     sim_trades = 0; sim_total_pnl = 0.0
     alert_last = {}   # 가격알림: id -> 마지막 발사 시각(쿨다운용)
     recovered_names = []
+    last_cmd_id = None
     # ---- 재시작 복구: 저장된 상태가 있으면 열린 포지션/누적손익 이어받기 (코드 재배포·재부팅 대비) ----
     try:
         if os.path.exists(STATE):
@@ -184,6 +185,7 @@ def main():
                     pstate, recovered_names = merge_state(sv_plans, saved["pstate"], plans)
                     sim_trades = int(saved.get("sim_trades", 0))
                     sim_total_pnl = float(saved.get("sim_total_pnl", 0.0))
+                last_cmd_id = saved.get("last_cmd_id")   # 이미 처리한 명령 재실행 방지
     except Exception as e:
         print(now(), "state recover skip", e)
 
@@ -346,6 +348,22 @@ def main():
         except Exception as e:
             tg(cfg, f"❌[LIVE] 손절 청산 실패: {e}")
 
+    def live_close_manual(stt, plan, pct):
+        """수동 명령 청산: 현재 포지션의 pct 비율을 시장가로 청산 (대표님 '정리해' → Claude가 명령 push)."""
+        if not bx: return
+        ps = _ps_of(plan); close = "BUY" if plan["side"] == "short" else "SELL"
+        try:
+            pos = _mypos(plan)
+            if pos and abs(pos[0]["amount"]) > 1e-9:
+                amt = abs(pos[0]["amount"]) * pct
+                bx.place_market(close, amt, position_side=ps)
+                tg(cfg, f"🛑[LIVE] {plan['name']} 수동청산 {int(pct*100)}% ({amt:.4f})")
+                if pct >= 0.999 and stt.get("live_stop_id"):
+                    try: bx.cancel_order(stt["live_stop_id"])
+                    except Exception: pass
+        except Exception as e:
+            tg(cfg, f"❌[LIVE] 수동청산 실패: {e}")
+
     while True:
         px = get_price()
         if px is None: time.sleep(poll); continue
@@ -366,6 +384,7 @@ def main():
                 poll = newcfg.get("poll_seconds", poll)
                 for k in SECRET_KEYS:
                     if newcfg.get(k): cfg[k] = newcfg[k]
+                cfg["command"] = newcfg.get("command")   # 수동 명령(플랜파일에 실려옴)
                 last = px; cfg_mtime = m
                 nm = " / ".join(p["name"] for p in plans) if plans else "없음"
                 keptmsg = f"\n유지된 포지션: {', '.join(kept)}" if kept else ""
@@ -373,6 +392,27 @@ def main():
                 logrow(LOG, ["time","price","event","detail"], now(), px, "RELOAD", f"{len(plans)} plans / kept {kept}")
             except Exception as e:
                 print(now(), "reload skip", e)
+
+        # ---- 수동 명령 (close_all / close) — 대표님이 Claude 통해 즉흥 청산. 바이낸스 직접 안 건드림 ----
+        cmd = cfg.get("command") or {}
+        if cmd.get("id") and cmd.get("id") != last_cmd_id:
+            last_cmd_id = cmd["id"]
+            act = cmd.get("action"); tgt = cmd.get("plan");
+            try: pct = float(cmd.get("pct", 1.0))
+            except Exception: pct = 1.0
+            done = []
+            if act in ("close", "close_all"):
+                for plan, stt in zip(plans, pstate):
+                    if act == "close" and tgt and plan["name"] != tgt: continue
+                    opened = stt.get("idx", 0) >= 1 and "stop" not in stt.get("fired", [])
+                    if not opened: continue
+                    if exec_mode == "live": live_close_manual(stt, plan, pct)
+                    elif stt.get("sim_open"): sim_partial(stt, plan, px, "수동청산", pct)
+                    if pct >= 0.999:
+                        stt.setdefault("fired", []).append("stop"); stt["phase"] = "done"
+                    done.append(plan["name"])
+            m2 = f"🛑 [수동명령] {act}{(' '+tgt) if tgt else ''} {int(pct*100)}% — {', '.join(done) if done else '열린 포지션 없음'} (현재가 {px:.1f})"
+            tg(cfg, m2); logrow(LOG, ["time","price","event","detail"], now(), px, "CMD", m2)
 
         if not cfg.get("tg_chat_id") and time.time() - lastres > 10:
             lastres = time.time(); cid = resolve_chat_id(cfg)
@@ -511,7 +551,8 @@ def main():
         last = px
         try: open(STATE, "w").write(json.dumps({"plan_names": [p.get("name") for p in plans],
                                                  "pstate": pstate, "sim_trades": sim_trades,
-                                                 "sim_total_pnl": sim_total_pnl, "mode": exec_mode}, ensure_ascii=False))
+                                                 "sim_total_pnl": sim_total_pnl, "mode": exec_mode,
+                                                 "last_cmd_id": last_cmd_id}, ensure_ascii=False))
         except Exception: pass
         time.sleep(poll)
 
