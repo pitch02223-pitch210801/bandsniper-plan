@@ -138,17 +138,35 @@ class Binance:
             p["reduceOnly"] = str(reduce_only).lower()
         return self._signed("POST", "/fapi/v1/order", p)
 
-    def place_stop_market(self, side, stop_price, position_side=None, symbol=None, close_position=True):
+    def place_stop_market(self, side, stop_price, position_side=None, symbol=None, close_position=True, qty=None):
+        """거래소 손절. qty 주면 '수량방식'(closePosition 대신 quantity) — -4120 우회용."""
         self._order_guard(); s = symbol or self.symbol
         p = {"symbol": s, "side": side, "type": "STOP_MARKET",
              "stopPrice": self.round_price(stop_price, s)}
-        if close_position:
-            p["closePosition"] = "true"               # 전량 손절(해당 포지션 방향)
-        if self.hedge():
-            p.update(self._ps(position_side))
-        elif not close_position:
-            p["reduceOnly"] = "true"
+        if qty is not None:
+            p["quantity"] = self.round_qty(qty, s)    # 수량방식: closePosition 미사용
+            if self.hedge():
+                p.update(self._ps(position_side))     # 헤지: positionSide로 방향 구분
+            else:
+                p["reduceOnly"] = "true"
+        else:
+            if close_position:
+                p["closePosition"] = "true"           # 전량 손절(해당 포지션 방향)
+            if self.hedge():
+                p.update(self._ps(position_side))
+            elif not close_position:
+                p["reduceOnly"] = "true"
         return self._signed("POST", "/fapi/v1/order", p)
+
+    def income(self, symbol=None, income_type="REALIZED_PNL", limit=20):
+        """최근 실현손익/수수료 내역(수수료 포함 정확한 손익 계산용)."""
+        params = {"limit": int(limit)}
+        if symbol or self.symbol: params["symbol"] = symbol or self.symbol
+        if income_type: params["incomeType"] = income_type
+        try:
+            return self._signed("GET", "/fapi/v1/income", params)
+        except Exception:
+            return []
 
     def place_tp_limit(self, side, qty, price, position_side=None, symbol=None):
         self._order_guard(); s = symbol or self.symbol

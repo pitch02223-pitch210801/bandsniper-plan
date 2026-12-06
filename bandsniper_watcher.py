@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections
 import requests
 
-BOT_VERSION = "v1218"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1219"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -19,6 +19,7 @@ LOG = os.path.join(HERE, "bandsniper_planbot_log.csv")
 SIMLOG = os.path.join(HERE, "bandsniper_sim_trades.csv")
 HB  = os.path.join(HERE, "watcher_heartbeat.txt")
 STATE = os.path.join(HERE, "plan_state.json")
+LIVE_TRADES = os.path.join(HERE, "live_trades.jsonl")   # 라이브 청산 로그(잔고변화 기준·수수료포함) → 매매일지/승률
 
 SECRET_KEYS = ("tg_token", "tg_chat_id")
 
@@ -165,6 +166,7 @@ def main():
 
     pstate = fresh_state(len(plans))
     sim_trades = 0; sim_total_pnl = 0.0
+    last_wallet = None   # 직전 지갑잔고(라이브 실현손익을 잔고변화로 계산 — 수수료 포함)
     alert_last = {}   # 가격알림: id -> 마지막 발사 시각(쿨다운용)
     recovered_names = []
     last_cmd_id = None
@@ -186,8 +188,12 @@ def main():
                     sim_trades = int(saved.get("sim_trades", 0))
                     sim_total_pnl = float(saved.get("sim_total_pnl", 0.0))
                 last_cmd_id = saved.get("last_cmd_id")   # 이미 처리한 명령 재실행 방지
+                last_wallet = saved.get("last_wallet")   # 잔고 기준점 복구(재시작시 실현손익 연속)
     except Exception as e:
         print(now(), "state recover skip", e)
+    if exec_mode == "live" and last_wallet is None and bx:
+        try: last_wallet = float((bx.balance() or {}).get("wallet"))   # 시작 잔고 기준점
+        except Exception: pass
 
     def account(px):
         """현재 계좌 상태(격리): (사용증거금, 가용잔고, 평가잔고, 미실현) 달러."""
@@ -309,6 +315,8 @@ def main():
                 bx.place_market(close, part, position_side=ps)   # 헤지: reduceOnly 대신 positionSide
                 stt["tp_done"] += 1
                 tg(cfg, f"🔴[LIVE] {plan['name']} 부분익절 {part:.4f} @~{tprice}")
+                try: live_report(plan, "부분익절", close_pct)
+                except Exception: pass
         except Exception as e:
             tg(cfg, f"❌[LIVE] 익절 실패: {e}")
 
@@ -342,6 +350,8 @@ def main():
                 amt = abs(pos[0]["amount"])
                 bx.place_market(close, amt, position_side=ps)
                 tg(cfg, f"🛑[LIVE] {plan['name']} 손절 청산(시장가) {amt:.4f}")
+                try: live_report(plan, "손절", 1.0, final=True)
+                except Exception: pass
             if stt.get("live_stop_id"):
                 try: bx.cancel_order(stt["live_stop_id"])
                 except Exception: pass
@@ -358,11 +368,64 @@ def main():
                 amt = abs(pos[0]["amount"]) * pct
                 bx.place_market(close, amt, position_side=ps)
                 tg(cfg, f"🛑[LIVE] {plan['name']} 수동청산 {int(pct*100)}% ({amt:.4f})")
+                try: live_report(plan, "수동청산", pct, final=(pct >= 0.999))
+                except Exception: pass
                 if pct >= 0.999 and stt.get("live_stop_id"):
                     try: bx.cancel_order(stt["live_stop_id"])
                     except Exception: pass
         except Exception as e:
             tg(cfg, f"❌[LIVE] 수동청산 실패: {e}")
+
+    def _live_winrate():
+        """live_trades.jsonl에서 승/패/누적(청산 기준) 집계. 작은 파일이라 매번 읽어도 무방."""
+        w = l = 0; tot = 0.0
+        try:
+            with open(LIVE_TRADES, encoding="utf-8") as f:
+                for line in f:
+                    try: d = json.loads(line)
+                    except Exception: continue
+                    p = d.get("pnl")
+                    if p is None: continue
+                    tot += p
+                    if p >= 0: w += 1
+                    else: l += 1
+        except FileNotFoundError: pass
+        except Exception: pass
+        return w, l, tot
+
+    def live_report(plan, reason, close_pct, final=False):
+        """라이브 청산 '후' 호출: 지갑잔고 읽어 실현손익(잔고변화=수수료 포함) 계산·기록·보고.
+           ★ 반드시 실제 청산주문 뒤에, try/except로 감싸 호출 — 보고 실패해도 거래엔 영향 없음."""
+        nonlocal last_wallet
+        if not bx: return
+        wallet = avail = None; pnl = None
+        try:
+            bal = bx.balance() or {}
+            wallet = float(bal.get("wallet")); avail = float(bal.get("available"))
+        except Exception: pass
+        if wallet is not None:
+            if last_wallet is not None: pnl = wallet - last_wallet
+            last_wallet = wallet
+        try: exit_px = bx.price()
+        except Exception: exit_px = None
+        rec = {"time": now(), "plan": plan["name"], "side": plan["side"], "reason": reason,
+               "exit": round(exit_px, 1) if exit_px else None, "pct": round(close_pct, 3),
+               "pnl": round(pnl, 4) if pnl is not None else None,
+               "wallet": round(wallet, 4) if wallet is not None else None, "final": bool(final)}
+        try:
+            with open(LIVE_TRADES, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        except Exception: pass
+        try:
+            w, l, tot = _live_winrate()
+            wr = (w / (w + l) * 100) if (w + l) > 0 else 0
+            icon = "✅" if (pnl is None or pnl >= 0) else "🛑"
+            pnls = f"${pnl:+,.2f}" if pnl is not None else "기준설정(첫 기록)"
+            wtxt = f"\n💰 지갑 ${wallet:,.2f} · 가용 ${avail:,.2f}" if wallet is not None else ""
+            tg(cfg, f"{icon} 실현손익(잔고변화·수수료포함) {pnls}{wtxt}\n"
+                    f"📊 승률 {wr:.0f}% ({w}승 {l}패, 청산 기준) · 누적 ${tot:+,.2f}")
+        except Exception as e:
+            print(now(), "live_report skip", e)
 
     while True:
         px = get_price()
@@ -552,7 +615,7 @@ def main():
         try: open(STATE, "w").write(json.dumps({"plan_names": [p.get("name") for p in plans],
                                                  "pstate": pstate, "sim_trades": sim_trades,
                                                  "sim_total_pnl": sim_total_pnl, "mode": exec_mode,
-                                                 "last_cmd_id": last_cmd_id}, ensure_ascii=False))
+                                                 "last_cmd_id": last_cmd_id, "last_wallet": last_wallet}, ensure_ascii=False))
         except Exception: pass
         time.sleep(poll)
 
