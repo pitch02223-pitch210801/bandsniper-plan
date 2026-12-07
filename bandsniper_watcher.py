@@ -8,10 +8,10 @@ v1206 대비 변경:
      포지션 있는 플랜만 이어받되 감지상태(tagged)는 리셋 → stale 오진입 방지(v1207 44,510 버그).
 v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보존 핫리로드, sim/live, 하트비트, 1초.
 """
-import json, os, time, csv, datetime, collections
+import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1219"   # ← 코드 auto-pull 버전 비교 마커. 코드 바꾸면 이 숫자 올림.
+BOT_VERSION = "v1220"   # ← 코드 auto-pull 버전 비교 마커. v1220: status.json 깃허브 push(Claude 모니터링, 토큰 있을때만).
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -21,7 +21,7 @@ HB  = os.path.join(HERE, "watcher_heartbeat.txt")
 STATE = os.path.join(HERE, "plan_state.json")
 LIVE_TRADES = os.path.join(HERE, "live_trades.jsonl")   # 라이브 청산 로그(잔고변화 기준·수수료포함) → 매매일지/승률
 
-SECRET_KEYS = ("tg_token", "tg_chat_id")
+SECRET_KEYS = ("tg_token", "tg_chat_id", "github_token")
 
 PRICE_URLS = [
     "https://fapi.binance.com/fapi/v1/ticker/price?symbol=BTCUSDT",
@@ -103,6 +103,44 @@ def logrow(path, header, *v):
 
 def cross_up(last, px, lvl): return last < lvl <= px
 def cross_dn(last, px, lvl): return last > lvl >= px
+
+# ---- 상태 모니터링: status.json 을 깃허브에 push → Claude가 스샷 없이 읽음 ----
+#   secrets.json 에 "github_token"(repo contents 쓰기 권한) 있을 때만 동작. 없으면 조용히 패스.
+#   지갑잔고는 공개repo라 넣지 않음. 포지션/가격/플랜/최근이벤트만. 별도 스레드로 호출(매매루프 안 끊김).
+def push_status(cfg, px, plans, exec_mode, bx, cum_pnl):
+    tok = cfg.get("github_token")
+    repo = cfg.get("github_repo", "pitch02223-pitch210801/bandsniper-plan")
+    if not tok or str(tok).startswith("<"): return
+    try:
+        poss = []
+        try:
+            if exec_mode == "live" and bx:
+                for p in bx.positions():
+                    poss.append({"side": p.get("side"), "size": round(abs(p.get("amount", 0)), 4),
+                                 "entry": round(p.get("entry", 0), 1), "mark": round(p.get("mark", 0), 1),
+                                 "pnl": round(p.get("pnl", 0), 2)})
+        except Exception: pass
+        evs = []
+        try:
+            with open(LOG, encoding="utf-8") as f:
+                evs = f.read().strip().splitlines()[-8:]
+        except Exception: pass
+        status = {"time": now(), "price": px, "mode": exec_mode, "bot_version": BOT_VERSION,
+                  "plan_version": cfg.get("_version"), "plans": [pl.get("name") for pl in plans],
+                  "positions": poss, "cum_pnl_sim": round(cum_pnl, 2), "recent_events": evs}
+        body = json.dumps(status, ensure_ascii=False, indent=2)
+        url = f"https://api.github.com/repos/{repo}/contents/status.json"
+        hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github+json"}
+        sha = None
+        try:
+            g = requests.get(url, headers=hdr, timeout=8)
+            if g.status_code == 200: sha = g.json().get("sha")
+        except Exception: pass
+        payload = {"message": f"status {now()}", "content": base64.b64encode(body.encode("utf-8")).decode("ascii")}
+        if sha: payload["sha"] = sha
+        requests.put(url, headers=hdr, json=payload, timeout=12)
+    except Exception as e:
+        print(now(), "push_status skip", e)
 
 def fresh_state(n):
     return [{"phase": "idle", "idx": 0, "tagged": False, "break_since": None,
@@ -227,7 +265,7 @@ def main():
     p0 = get_price()
     logrow(LOG, ["time","price","event","detail"], now(), p0, "START", f"{len(plans)} plans / mode {exec_mode} / seed {seed} lev {lev}")
     last = p0 if p0 else 0
-    startup = False; lastres = 0
+    startup = False; lastres = 0; status_last = 0
     try: cfg_mtime = os.path.getmtime(CFG)
     except OSError: cfg_mtime = 0
 
@@ -616,6 +654,11 @@ def main():
                                                  "pstate": pstate, "sim_trades": sim_trades,
                                                  "sim_total_pnl": sim_total_pnl, "mode": exec_mode,
                                                  "last_cmd_id": last_cmd_id, "last_wallet": last_wallet}, ensure_ascii=False))
+        except Exception: pass
+        try:
+            if time.time() - status_last >= 300:
+                status_last = time.time()
+                threading.Thread(target=push_status, args=(cfg, px, list(plans), exec_mode, bx, sim_total_pnl), daemon=True).start()
         except Exception: pass
         time.sleep(poll)
 
