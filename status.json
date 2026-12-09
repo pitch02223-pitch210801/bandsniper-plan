@@ -1,9 +1,9 @@
 {
-  "time": "2026-12-09 11:47:14",
-  "price": 47155.5,
+  "time": "2026-12-09 11:49:58",
+  "price": 47178.9,
   "mode": "live",
-  "bot_version": "v1220",
-  "plan_version": "autopull-v1223-WIPED-clean-slate",
+  "bot_version": "v1221",
+  "plan_version": "autopull-v1224-wallshort-case2",
   "plans": [
     "벽숏 51-54"
   ],
@@ -12,19 +12,23 @@
       "side": "LONG",
       "size": 0.017,
       "entry": 47406.2,
-      "mark": 47168.8,
-      "pnl": -4.04
+      "mark": 47165.6,
+      "pnl": -4.09
     }
   ],
+  "wallet": {
+    "wallet": 170.91,
+    "available": 90.71
+  },
   "cum_pnl_sim": 0.0,
   "recent_events": [
-    "2026-12-07 21:10:52,47309.1,ALERT,\"UP_47303 / 🔔 [알림] 47,303 상향 돌파 — 깨진 주봉 지지 재탈환! 바닥 신호. 숏 논리 약화, 롱 전환 검토.\"",
-    "2026-12-07 21:22:19,47313.5,ALERT,\"UP_47303 / 🔔 [알림] 47,303 상향 돌파 — 깨진 주봉 지지 재탈환! 바닥 신호. 숏 논리 약화, 롱 전환 검토.\"",
     "2026-12-08 00:04:35,47303.1,ALERT,\"UP_47303 / 🔔 [알림] 47,303 상향 돌파 — 깨진 주봉 지지 재탈환! 바닥 신호. 숏 논리 약화, 롱 전환 검토.\"",
     "2026-12-08 00:16:03,47164.0,START,0 plans / mode live / seed 200 lev 10",
     "2026-12-08 00:16:05,47243.2,TG_CONNECTED,live",
     "2026-12-08 11:49:35,46949.2,START,0 plans / mode live / seed 200 lev 10",
     "2026-12-08 11:49:36,46937.4,TG_CONNECTED,live",
-    "2026-12-08 21:55:27,47662.0,RELOAD,1 plans / kept []"
+    "2026-12-08 21:55:27,47662.0,RELOAD,1 plans / kept []",
+    "2026-12-09 11:49:57,47175.8,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-09 11:49:58,47178.9,TG_CONNECTED,live"
   ]
 }
