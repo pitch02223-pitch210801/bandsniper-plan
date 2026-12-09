@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-09 09:41:58",
-  "price": 47517.1,
+  "time": "2026-12-09 09:46:59",
+  "price": 47553.7,
   "mode": "live",
   "bot_version": "v1220",
   "plan_version": "autopull-v1223-WIPED-clean-slate",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.017,
       "entry": 47406.2,
-      "mark": 47536.0,
-      "pnl": 2.21
+      "mark": 47547.4,
+      "pnl": 2.4
     }
   ],
   "cum_pnl_sim": 0.0,
