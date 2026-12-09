@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-09 16:15:31",
-  "price": 48090.9,
+  "time": "2026-12-09 16:20:32",
+  "price": 48233.3,
   "mode": "live",
   "bot_version": "v1221",
   "plan_version": "autopull-v1224-wallshort-case2",
@@ -10,15 +10,15 @@
   "positions": [
     {
       "side": "LONG",
-      "size": 0.017,
-      "entry": 47406.2,
-      "mark": 48093.2,
-      "pnl": 11.68
+      "size": 0.035,
+      "entry": 47795.7,
+      "mark": 48245.6,
+      "pnl": 15.75
     }
   ],
   "wallet": {
-    "wallet": 170.91,
-    "available": 90.71
+    "wallet": 170.47,
+    "available": 4.01
   },
   "cum_pnl_sim": 0.0,
   "recent_events": [
