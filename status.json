@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-09 17:41:32",
-  "price": 48263.2,
+  "time": "2026-12-09 17:46:33",
+  "price": 48307.0,
   "mode": "live",
   "bot_version": "v1222",
   "plan_version": "autopull-v1227-longadopt-prevavg-stop",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.035,
       "entry": 47795.7,
-      "mark": 48263.4,
-      "pnl": 16.37
+      "mark": 48316.3,
+      "pnl": 18.22
     }
   ],
   "wallet": {
