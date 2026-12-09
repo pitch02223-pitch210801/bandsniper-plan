@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1220"   # ← 코드 auto-pull 버전 비교 마커. v1220: status.json 깃허브 push(Claude 모니터링, 토큰 있을때만).
+BOT_VERSION = "v1221"   # ← 코드 auto-pull 버전 비교 마커. v1221: status.json에 지갑잔고 추가 + 핫리로드 시 plan_version 갱신(표시버그 수정).
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -106,7 +106,7 @@ def cross_dn(last, px, lvl): return last > lvl >= px
 
 # ---- 상태 모니터링: status.json 을 깃허브에 push → Claude가 스샷 없이 읽음 ----
 #   secrets.json 에 "github_token"(repo contents 쓰기 권한) 있을 때만 동작. 없으면 조용히 패스.
-#   지갑잔고는 공개repo라 넣지 않음. 포지션/가격/플랜/최근이벤트만. 별도 스레드로 호출(매매루프 안 끊김).
+#   지갑잔고 포함(v1221, 대표님 승인 — 시드 실제값 모니터링용). 별도 스레드로 호출(매매루프 안 끊김).
 def push_status(cfg, px, plans, exec_mode, bx, cum_pnl):
     tok = cfg.get("github_token")
     repo = cfg.get("github_repo", "pitch02223-pitch210801/bandsniper-plan")
@@ -125,9 +125,15 @@ def push_status(cfg, px, plans, exec_mode, bx, cum_pnl):
             with open(LOG, encoding="utf-8") as f:
                 evs = f.read().strip().splitlines()[-8:]
         except Exception: pass
+        wal = None
+        try:
+            if exec_mode == "live" and bx:
+                b = bx.balance()
+                if b: wal = {"wallet": round(b.get("wallet", 0), 2), "available": round(b.get("available", 0), 2)}
+        except Exception: pass
         status = {"time": now(), "price": px, "mode": exec_mode, "bot_version": BOT_VERSION,
                   "plan_version": cfg.get("_version"), "plans": [pl.get("name") for pl in plans],
-                  "positions": poss, "cum_pnl_sim": round(cum_pnl, 2), "recent_events": evs}
+                  "positions": poss, "wallet": wal, "cum_pnl_sim": round(cum_pnl, 2), "recent_events": evs}
         body = json.dumps(status, ensure_ascii=False, indent=2)
         url = f"https://api.github.com/repos/{repo}/contents/status.json"
         hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github+json"}
@@ -486,6 +492,7 @@ def main():
                 for k in SECRET_KEYS:
                     if newcfg.get(k): cfg[k] = newcfg[k]
                 cfg["command"] = newcfg.get("command")   # 수동 명령(플랜파일에 실려옴)
+                cfg["_version"] = newcfg.get("_version")  # v1221: 핫리로드 시 버전표시 갱신(status.json plan_version 정확히)
                 last = px; cfg_mtime = m
                 nm = " / ".join(p["name"] for p in plans) if plans else "없음"
                 keptmsg = f"\n유지된 포지션: {', '.join(kept)}" if kept else ""
