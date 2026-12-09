@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1221"   # ← 코드 auto-pull 버전 비교 마커. v1221: status.json에 지갑잔고 추가 + 핫리로드 시 plan_version 갱신(표시버그 수정).
+BOT_VERSION = "v1222"   # ← 코드 auto-pull 버전 비교 마커. v1222: adopt — 수동 진입 포지션을 봇이 인수해 손절/익절/러너 자동관리.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -535,6 +535,22 @@ def main():
         for plan, stt in zip(plans, pstate):
             side = plan["side"]; up = (side == "short")
             arm = plan["arm_at"]; ladder = plan["ladder"]; stop = plan["stop"]; targets = plan["targets"]
+
+            # ---- adopt(v1222): 수동으로 이미 열린 포지션을 봇이 인수 → 손절/익절/러너 자동관리 ----
+            #   대표님이 바낸에서 직접 들어간 포지션도 봇이 넘겨받아 51k 반익·손절·러너 처리. 진입은 안 함.
+            if exec_mode == "live" and plan.get("adopt") and stt["phase"] == "idle" and not stt.get("adopted") and bx:
+                try:
+                    pos = [p for p in _mypos(plan) if abs(p.get("amount", 0)) > 1e-9]
+                    if pos:
+                        aqty = abs(pos[0]["amount"]); aavg = pos[0].get("entry", px) or px
+                        stt["phase"] = "laddering"; stt["idx"] = 1
+                        stt["rungs_fired"] = list(range(len(ladder)))
+                        stt["sim_qty"] = aqty; stt["sim_cost"] = aavg * aqty; stt["orig_qty"] = aqty
+                        stt["live_stop_set"] = True   # 진입 안 했으니 거래소손절 생략; 소프트손절이 지킴
+                        stt["adopted"] = True
+                        fire(plan["name"], "ADOPT", f"🤝 [{plan['name']}] 기존 {('숏' if up else '롱')} 포지션 인수 {aqty:.4f} @{aavg:.1f} — 봇이 손절({stop['price']})·익절·러너 관리 시작.", px)
+                except Exception as e:
+                    print(now(), "adopt skip", e)
 
             if stt["phase"] == "idle":
                 arm_dir = arm.get("dir") or ("up" if up else "down")
