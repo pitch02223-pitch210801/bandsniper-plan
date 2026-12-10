@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-10 16:29:08",
-  "price": 48533.8,
+  "time": "2026-12-10 16:34:08",
+  "price": 48508.4,
   "mode": "live",
   "bot_version": "v1222",
   "plan_version": "autopull-v1230-remove-longadopt-manual",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.04,
       "entry": 48188.4,
-      "mark": 48527.8,
-      "pnl": 13.58
+      "mark": 48510.9,
+      "pnl": 12.9
     }
   ],
   "wallet": {
