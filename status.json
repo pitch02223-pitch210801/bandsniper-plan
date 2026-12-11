@@ -1,24 +1,16 @@
 {
-  "time": "2026-12-11 23:32:38",
-  "price": 46400.3,
+  "time": "2026-12-11 23:37:38",
+  "price": 46093.6,
   "mode": "live",
   "bot_version": "v1222",
   "plan_version": "autopull-v1231-retrace-short-486-492",
   "plans": [
     "되돌림숏 48.6-49.2"
   ],
-  "positions": [
-    {
-      "side": "LONG",
-      "size": 0.038,
-      "entry": 46599.1,
-      "mark": 46413.3,
-      "pnl": -7.06
-    }
-  ],
+  "positions": [],
   "wallet": {
-    "wallet": 181.15,
-    "available": 5.0
+    "wallet": 164.69,
+    "available": 164.69
   },
   "cum_pnl_sim": 0.0,
   "recent_events": [
