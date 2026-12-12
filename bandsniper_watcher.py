@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1222"   # ← 코드 auto-pull 버전 비교 마커. v1222: adopt — 수동 진입 포지션을 봇이 인수해 손절/익절/러너 자동관리.
+BOT_VERSION = "v1223"   # ← 코드 auto-pull 버전 비교 마커. v1223: 사이징 시드=LIVE 실지갑 추종(상수 200 고정 수정). v1222: adopt.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -249,13 +249,26 @@ def main():
                 unreal += (px - avg) * s["sim_qty"] if p["side"] == "long" else (avg - px) * s["sim_qty"]
         return used, seed + sim_total_pnl - used, seed + sim_total_pnl + unreal, unreal
 
+    def cur_seed():
+        """시드 = 사이징 기준 자본. LIVE면 실시간 지갑잔고(상수 아님), 아니면 설정값 fallback.
+           (v1223: 상수 seed(=200) 고정 → 실지갑 추종으로 수정. 13% 사이징이 실제 계좌 기준이 되게.
+            지갑조회 실패 시에만 설정 seed로 폴백.)"""
+        if exec_mode == "live" and bx:
+            try:
+                b = bx.balance() or {}
+                w = b.get("wallet") or b.get("available")
+                if w and float(w) > 0: return float(w)
+            except Exception: pass
+        return seed
+
     def plan_total_notional(plan):
-        """손익비 사이징: risk_pct 있으면 '풀로드(모든 칸) 손절 시 손실 = risk_pct×seed'가 되도록
+        """손익비 사이징: risk_pct 있으면 '풀로드(모든 칸) 손절 시 손실 = risk_pct×시드'가 되도록
            총 명목을 역산. 손절 거리가 짧으면 더 크게, 멀면 더 작게 자동조절.
-           없으면 기존 방식(seed×lev×risk_mult) — 하위호환."""
+           없으면 기존 방식(시드×lev×risk_mult) — 하위호환. 시드=cur_seed()=LIVE 실지갑."""
+        s = cur_seed()
         rp = plan.get("risk_pct")
         if not rp:
-            return seed * lev * plan.get("risk_mult", 1.0)
+            return s * lev * plan.get("risk_mult", 1.0)
         stop = plan["stop"]["price"]; ld = plan["ladder"]
         tw = sum(r.get("size", 1.0) for r in ld) or 1.0
         denom = 0.0
@@ -264,9 +277,9 @@ def main():
             lf = (r["price"] - stop) / r["price"] if plan["side"] == "long" else (stop - r["price"]) / r["price"]
             denom += w * max(lf, 0.0)
         if denom <= 1e-9:
-            return seed * lev * plan.get("risk_mult", 1.0)
-        n = (rp * seed) / denom
-        return min(n, seed * lev)   # 마진 상한: 풀시드(seed×lev) 이상 못 씀. 손절 너무 좁으면 위험은 20% 미만으로.
+            return s * lev * plan.get("risk_mult", 1.0)
+        n = (rp * s) / denom
+        return min(n, s * lev)   # 마진 상한: 풀시드(시드×lev) 이상 못 씀. 손절 너무 좁으면 위험은 13% 미만으로.
 
     p0 = get_price()
     logrow(LOG, ["time","price","event","detail"], now(), p0, "START", f"{len(plans)} plans / mode {exec_mode} / seed {seed} lev {lev}")
@@ -529,7 +542,8 @@ def main():
             names = " / ".join(p["name"] for p in plans) if plans else "없음"
             tag = "🔴 LIVE(실주문)" if exec_mode == "live" else "🧪 모의(실주문 없음)"
             recmsg = f"\n♻️ 복구된 포지션: {', '.join(recovered_names)} (누적손익 ${sim_total_pnl:+,.0f})" if recovered_names else ""
-            if tg(cfg, f"🟢 플랜봇 시작 [{tag}] {BOT_VERSION} 완전체(거미줄+터치+알림+달러+복구)\n현재가 {px:.1f}\n시드 ${seed:,.0f} · 레버 {lev}x 격리 · 검증 {max_trades}건\n플랜: {names}{recmsg}"):
+            seed_disp = cur_seed(); seed_tag = " (실지갑)" if exec_mode == "live" else ""
+            if tg(cfg, f"🟢 플랜봇 시작 [{tag}] {BOT_VERSION} 완전체(거미줄+터치+알림+달러+복구)\n현재가 {px:.1f}\n시드 ${seed_disp:,.2f}{seed_tag} · 레버 {lev}x 격리 · 검증 {max_trades}건\n플랜: {names}{recmsg}"):
                 startup = True; logrow(LOG, ["time","price","event","detail"], now(), px, "TG_CONNECTED", exec_mode)
 
         for plan, stt in zip(plans, pstate):
