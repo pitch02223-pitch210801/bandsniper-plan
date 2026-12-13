@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-14 00:58:09",
-  "price": 47813.9,
+  "time": "2026-12-14 01:03:10",
+  "price": 47820.0,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1234-add-ctop-short",
@@ -13,12 +13,12 @@
       "side": "SHORT",
       "size": 0.008,
       "entry": 48610.0,
-      "mark": 47811.6,
-      "pnl": 6.39
+      "mark": 47828.8,
+      "pnl": 6.25
     }
   ],
   "wallet": {
-    "wallet": 164.62,
+    "wallet": 164.61,
     "available": 125.81
   },
   "cum_pnl_sim": 0.0,
