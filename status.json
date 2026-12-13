@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-13 17:47:16",
-  "price": 48387.7,
+  "time": "2026-12-13 17:52:17",
+  "price": 48393.2,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1232-retrace-manage-only-no-add",
@@ -12,8 +12,8 @@
       "side": "SHORT",
       "size": 0.008,
       "entry": 48610.0,
-      "mark": 48387.6,
-      "pnl": 1.78
+      "mark": 48396.0,
+      "pnl": 1.71
     }
   ],
   "wallet": {
