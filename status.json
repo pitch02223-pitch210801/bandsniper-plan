@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-14 07:59:01",
-  "price": 47820.5,
+  "time": "2026-12-14 08:04:01",
+  "price": 47875.2,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1235-breakeven-48272",
@@ -13,8 +13,8 @@
       "side": "SHORT",
       "size": 0.021,
       "entry": 48271.6,
-      "mark": 47821.0,
-      "pnl": 9.46
+      "mark": 47879.4,
+      "pnl": 8.24
     }
   ],
   "wallet": {
