@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1223"   # ← 코드 auto-pull 버전 비교 마커. v1223: 사이징 시드=LIVE 실지갑 추종(상수 200 고정 수정). v1222: adopt.
+BOT_VERSION = "v1224"   # ← 코드 auto-pull 버전 비교 마커. v1224: 경우2 사이징=항상 풀시드(크기축소 폐기), 리스크13%는 진입위치로. v1223: 시드=실지갑.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -261,28 +261,39 @@ def main():
             except Exception: pass
         return seed
 
+    def plan_full_seed_risk(plan):
+        """이 플랜을 풀시드로 넣고 손절 맞으면 시드의 몇 %가 빠지나(모든 칸 체결 가정, 가중평균).
+           경우2: 이 값이 13% 근처가 되도록 '진입을 손절 가까이' 잡는 게 세팅(Claude)의 몫.
+           멀면(>14%) 봇은 크기를 줄이는 게 아니라 경고만 쏜다."""
+        try:
+            stop = plan["stop"]["price"]; ld = plan["ladder"]
+            tw = sum(r.get("size", 1.0) for r in ld) or 1.0
+            lossfrac = 0.0
+            for r in ld:
+                w = r.get("size", 1.0) / tw
+                lf = (r["price"] - stop) / r["price"] if plan["side"] == "long" else (stop - r["price"]) / r["price"]
+                lossfrac += w * max(lf, 0.0)
+            return lev * lossfrac * plan.get("seed_frac", 1.0)
+        except Exception:
+            return 0.0
+
     def plan_total_notional(plan):
-        """손익비 사이징: risk_pct 있으면 '풀로드(모든 칸) 손절 시 손실 = risk_pct×시드'가 되도록
-           총 명목을 역산. 손절 거리가 짧으면 더 크게, 멀면 더 작게 자동조절.
-           없으면 기존 방식(시드×lev×risk_mult) — 하위호환. 시드=cur_seed()=LIVE 실지갑."""
-        s = cur_seed()
-        rp = plan.get("risk_pct")
-        if not rp:
-            return s * lev * plan.get("risk_mult", 1.0)
-        stop = plan["stop"]["price"]; ld = plan["ladder"]
-        tw = sum(r.get("size", 1.0) for r in ld) or 1.0
-        denom = 0.0
-        for r in ld:
-            w = r.get("size", 1.0) / tw
-            lf = (r["price"] - stop) / r["price"] if plan["side"] == "long" else (stop - r["price"]) / r["price"]
-            denom += w * max(lf, 0.0)
-        if denom <= 1e-9:
-            return s * lev * plan.get("risk_mult", 1.0)
-        n = (rp * s) / denom
-        return min(n, s * lev)   # 마진 상한: 풀시드(시드×lev) 이상 못 씀. 손절 너무 좁으면 위험은 13% 미만으로.
+        """★★ 경우2 사이징 (v1224) — 봇은 크기를 절대 줄이지 않는다.
+           항상 '풀시드(seed×lev)'를 사다리에 배분한다. 복리는 풀시드에서만 나온다.
+           리스크 13%는 크기가 아니라 '진입을 손절 가까이 잡아서'(세팅=Claude) 맞춘다.
+           (구) risk_pct로 크기를 줄이던 로직 폐기 — 그게 복리를 죽이던 원인(대표님 반복 지적).
+           손절이 멀면 세팅이 2분할(1:1) 대신 3분할(1:1:1)로 손절 쪽으로 사다리.
+           seed_frac(기본 1.0)=풀시드 비율(비상 축소용). 시드=cur_seed()=LIVE 실지갑."""
+        return cur_seed() * lev * plan.get("seed_frac", 1.0)
 
     p0 = get_price()
     logrow(LOG, ["time","price","event","detail"], now(), p0, "START", f"{len(plans)} plans / mode {exec_mode} / seed {seed} lev {lev}")
+    # ★ 경우2 리스크 점검(v1224): 풀시드 진입 시 손절까지 리스크가 목표(기본 13%) 넘으면 경고만(크기는 안 줄임).
+    for _pl in plans:
+        _thr = _pl.get("risk_pct", 0.13); _rk = plan_full_seed_risk(_pl)
+        if _rk > _thr * 1.15:
+            _m = f"⚠️ [사이징 경고] '{_pl['name']}' 풀시드 진입 시 손절까지 리스크 {_rk*100:.0f}% (목표 {_thr*100:.0f}%). 진입이 손절에서 멀다 — 자리 재검토 필요(크기는 안 줄이고 풀시드 유지)."
+            tg(cfg, _m); logrow(LOG, ["time","price","event","detail"], now(), p0, "RISK_WARN", _m)
     last = p0 if p0 else 0
     startup = False; lastres = 0; status_last = 0
     try: cfg_mtime = os.path.getmtime(CFG)
