@@ -1,16 +1,24 @@
 {
-  "time": "2026-12-14 14:59:49",
-  "price": 47432.8,
+  "time": "2026-12-14 15:04:50",
+  "price": 47532.1,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1236-flat-ctop-only",
   "plans": [
     "C탑숏 53.5-54.1"
   ],
-  "positions": [],
+  "positions": [
+    {
+      "side": "LONG",
+      "size": 0.017,
+      "entry": 47549.0,
+      "mark": 47528.8,
+      "pnl": -0.34
+    }
+  ],
   "wallet": {
-    "wallet": 172.36,
-    "available": 172.36
+    "wallet": 171.95,
+    "available": 91.52
   },
   "cum_pnl_sim": 0.0,
   "recent_events": [
