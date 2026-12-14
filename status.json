@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-14 17:40:11",
-  "price": 46863.1,
+  "time": "2026-12-14 17:45:11",
+  "price": 46933.8,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1237-adopt-long-47549",
@@ -11,15 +11,15 @@
   "positions": [
     {
       "side": "LONG",
-      "size": 0.017,
-      "entry": 47549.0,
-      "mark": 46875.1,
-      "pnl": -11.46
+      "size": 0.036,
+      "entry": 47249.7,
+      "mark": 46939.7,
+      "pnl": -11.16
     }
   ],
   "wallet": {
-    "wallet": 171.94,
-    "available": 91.52
+    "wallet": 171.49,
+    "available": 2.09
   },
   "cum_pnl_sim": 0.0,
   "recent_events": [
