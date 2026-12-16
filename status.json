@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-17 01:21:13",
-  "price": 42889.0,
+  "time": "2026-12-17 01:26:12",
+  "price": 42688.6,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1243-adopt-runner-tp44600",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.079,
       "entry": 42902.8,
-      "mark": 42884.7,
-      "pnl": -1.43
+      "mark": 42693.5,
+      "pnl": -16.53
     }
   ],
   "wallet": {
