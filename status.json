@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-17 00:16:09",
-  "price": 43237.0,
+  "time": "2026-12-17 00:21:08",
+  "price": 43104.2,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1243-adopt-runner-tp44600",
@@ -10,15 +10,15 @@
   "positions": [
     {
       "side": "LONG",
-      "size": 0.017,
-      "entry": 43358.0,
-      "mark": 43233.5,
-      "pnl": -2.12
+      "size": 0.033,
+      "entry": 43270.6,
+      "mark": 43109.2,
+      "pnl": -5.33
     }
   ],
   "wallet": {
-    "wallet": 146.31,
-    "available": 72.8
+    "wallet": 145.97,
+    "available": 3.71
   },
   "cum_pnl_sim": 0.0,
   "recent_events": [
