@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-16 19:40:38",
-  "price": 43731.2,
+  "time": "2026-12-16 19:45:39",
+  "price": 43616.1,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1240-spring+magnet-long",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.032,
       "entry": 43643.1,
-      "mark": 43731.2,
-      "pnl": 2.82
+      "mark": 43624.1,
+      "pnl": -0.61
     }
   ],
   "wallet": {
