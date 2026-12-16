@@ -1,16 +1,24 @@
 {
-  "time": "2026-12-17 00:31:09",
-  "price": 43042.5,
+  "time": "2026-12-17 00:36:09",
+  "price": 42876.7,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1243-adopt-runner-tp44600",
   "plans": [
     "러너관리 인수"
   ],
-  "positions": [],
+  "positions": [
+    {
+      "side": "LONG",
+      "size": 0.096,
+      "entry": 42918.7,
+      "mark": 42887.5,
+      "pnl": -3.0
+    }
+  ],
   "wallet": {
-    "wallet": 137.12,
-    "available": 137.12
+    "wallet": 135.06,
+    "available": 8.37
   },
   "cum_pnl_sim": 0.0,
   "recent_events": [
