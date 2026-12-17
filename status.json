@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-18 02:44:05",
-  "price": 46183.6,
+  "time": "2026-12-18 02:49:05",
+  "price": 46211.7,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1244-handsoff-triangle",
@@ -10,15 +10,15 @@
       "side": "LONG",
       "size": 0.04,
       "entry": 42902.8,
-      "mark": 46185.3,
-      "pnl": 131.3
+      "mark": 46214.3,
+      "pnl": 132.46
     },
     {
       "side": "SHORT",
       "size": 0.035,
       "entry": 46258.6,
-      "mark": 46185.3,
-      "pnl": 2.57
+      "mark": 46214.3,
+      "pnl": 1.55
     }
   ],
   "wallet": {
