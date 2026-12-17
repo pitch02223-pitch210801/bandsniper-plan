@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-18 08:44:49",
-  "price": 44758.8,
+  "time": "2026-12-18 08:49:45",
+  "price": 44727.5,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1244-handsoff-triangle",
@@ -10,18 +10,21 @@
       "side": "LONG",
       "size": 0.02,
       "entry": 42902.8,
-      "mark": 44786.5,
-      "pnl": 37.67
+      "mark": 44730.7,
+      "pnl": 36.56
     },
     {
       "side": "SHORT",
       "size": 0.035,
       "entry": 46258.6,
-      "mark": 44786.5,
-      "pnl": 51.52
+      "mark": 44730.7,
+      "pnl": 53.48
     }
   ],
-  "wallet": null,
+  "wallet": {
+    "wallet": 214.36,
+    "available": 137.3
+  },
   "cum_pnl_sim": 0.0,
   "recent_events": [
     "2026-12-18 02:10:49,46108.4,ALERT,\"DN_46112 / 🔔 [알림] 46,112 하향 — 반등 저점(0) 이탈. 되돌림 무효=하락 재개. 44,584→41k→진공→36~37k박스(롱 후보).\"",
