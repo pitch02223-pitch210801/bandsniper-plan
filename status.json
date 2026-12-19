@@ -1,21 +1,13 @@
 {
-  "time": "2026-12-20 03:39:07",
-  "price": 46797.2,
+  "time": "2026-12-20 03:44:15",
+  "price": 46796.9,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1245-adopt-long-breakout-7",
   "plans": [
     "돌파롱7"
   ],
-  "positions": [
-    {
-      "side": "LONG",
-      "size": 0.03,
-      "entry": 46705.0,
-      "mark": 46798.6,
-      "pnl": 2.81
-    }
-  ],
+  "positions": [],
   "wallet": {
     "wallet": 291.53,
     "available": 152.27
