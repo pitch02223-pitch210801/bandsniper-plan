@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-19 13:27:41",
-  "price": 46948.4,
+  "time": "2026-12-19 13:32:42",
+  "price": 47003.4,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1245-adopt-long-breakout-7",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.03,
       "entry": 46705.0,
-      "mark": 46949.0,
-      "pnl": 7.32
+      "mark": 47008.0,
+      "pnl": 9.09
     }
   ],
   "wallet": {
