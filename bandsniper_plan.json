@@ -3,12 +3,27 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-17 07:35. 대표님 완전 수동관리 확정. 봇 포지션 관리 전면 중단(plans 비움). 대표님 관점=큰 수렴삼각형, 롱 D→E(46~47k)까지 손으로 끌고 감. 봇 추적이 수동매매와 어긋나 손익표시 신뢰불가였음→봇 손 뗌. 알림만 2개(E익절존 접근 / b-d선=어제저점 42,488 이탈=삼각형무효). 대표님 바낸 수동주문(손절 현재 수익구간)이 전적 관리. 규칙 재확정: 봇은 알림·분석만, 매매는 대표님 손으로.",
-  "_version": "autopull-v1244-handsoff-triangle",
+  "_note": "2026-12-19 12:00 대표님 GO. #7 돌파롱 봇 인수(adopt). 수동 롱 ~0.03 @ ~46,705 → 봇이 손절 46,000 · 1차 47,639(50%+본절) · 러너 48,847 자동관리. 신규진입/자동추가 없음(더미 사다리: adopt가 pre-fire + long-break라 미체결, 이중안전). USDT.D 9.9 하락=돌파확인. 대표님 월요일까지 핸즈오프. ★손절은 소프트(봇 1초 감시 후 시장가 청산), 거래소 예약손절 아님 — 서버 유지 전제. 라이브는 서버 live_switch(대표님 소유)가 결정.",
+  "_version": "autopull-v1245-adopt-long-breakout-7",
   "alerts": [
-    { "id": "UP_46200", "price": 46200, "dir": "up", "cooldown_sec": 900, "msg": "🔔 [알림] 46,200 상향 — 수렴삼각형 E 익절존(46~47k) 진입. 익절 고려. (삼각형은 연속패턴이라 E 뒤는 하락 추력 가능)" },
-    { "id": "DN_42488", "price": 42488, "dir": "down", "cooldown_sec": 900, "msg": "🔔 [알림] 42,488 하향 — b-d선(어제 저점) 이탈. 삼각형 무효/하락 추력 시작 가능. 롱 관점 재검토." }
+    { "id": "DN_46150", "price": 46150, "dir": "down", "cooldown_sec": 900, "msg": "🔔 [#7] 46,150 하향 — 손절(46,000) 접근. 돌파 리테스트 or 실패 갈림목." },
+    { "id": "UP_48847", "price": 48847, "dir": "up", "cooldown_sec": 900, "msg": "🔔 [#7] 48,847 상향 — 러너 2차 익절존 도달." }
   ],
-  "plans": [],
+  "plans": [
+    {
+      "name": "돌파롱7",
+      "side": "long",
+      "adopt": true,
+      "arm_at": { "price": 46483, "dir": "up", "msg": "[#7] arm (adopt라 미사용)" },
+      "ladder": [
+        { "id": "DUMMY", "price": 999999, "mode": "break", "size": 1.0, "msg": "더미(미체결 — adopt 전용)" }
+      ],
+      "stop": { "price": 46000, "msg": "🔴 [#7 돌파롱] 46,000 손절 — 돌파 실패. 롱 전량 정리." },
+      "targets": [
+        { "id": "TP1", "price": 47639, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [#7] 47,639 1차 익절 50% + 손절 본절(평단)로 이동. 이제 공짜 포지션." },
+        { "id": "TP2", "price": 48847, "close_pct": 1.0, "msg": "🟢 [#7] 48,847 러너 2차 익절 — 포지션 종료." }
+      ]
+    }
+  ],
   "command": null
 }
