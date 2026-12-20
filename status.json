@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-20 22:51:07",
-  "price": 47215.0,
+  "time": "2026-12-20 22:56:07",
+  "price": 47215.5,
   "mode": "live",
   "bot_version": "v1224",
   "plan_version": "autopull-v1247-adopt-long-breakout-7-banik-banbon",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.03,
       "entry": 46705.0,
-      "mark": 47226.4,
-      "pnl": 15.64
+      "mark": 47219.2,
+      "pnl": 15.43
     }
   ],
   "wallet": {
