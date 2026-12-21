@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 19:28:53",
-  "price": 45213.0,
+  "time": "2026-12-21 19:33:53",
+  "price": 45171.6,
   "mode": "live",
   "bot_version": "v1226",
   "plan_version": "autopull-v1250-adopt-long-dipbuy",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.059,
       "entry": 45472.0,
-      "mark": 45200.1,
-      "pnl": -16.04
+      "mark": 45181.1,
+      "pnl": -17.16
     }
   ],
   "wallet": {
@@ -21,11 +21,11 @@
     "available": 4.79
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 10.086,
-  "btc_d": 53.935,
-  "eth_d": 10.824,
-  "eth_price": 1493.1,
-  "eth_btc": 0.03304,
+  "usdt_d": 10.093,
+  "btc_d": 53.914,
+  "eth_d": 10.821,
+  "eth_price": 1490.3,
+  "eth_btc": 0.03301,
   "recent_events": [
     "2026-12-21 11:02:43,46105.5,RELOAD,0 plans / kept []",
     "2026-12-21 11:11:19,46148.2,ALERT,\"DN_46150 / 🔔 [#7] 46,150 하향 — 손절(46,000) 접근. 돌파 리테스트 or 실패 갈림목.\"",
