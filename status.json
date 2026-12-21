@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 20:33:59",
-  "price": 44977.6,
+  "time": "2026-12-21 20:39:00",
+  "price": 45066.3,
   "mode": "live",
   "bot_version": "v1226",
   "plan_version": "autopull-v1251-flat-observe",
@@ -8,22 +8,22 @@
   "positions": [
     {
       "side": "LONG",
-      "size": 0.305,
-      "entry": 45064.8,
-      "mark": 44984.8,
-      "pnl": -24.39
+      "size": 0.207,
+      "entry": 45067.0,
+      "mark": 45067.1,
+      "pnl": 0.02
     }
   ],
   "wallet": {
-    "wallet": 237.17,
-    "available": 14.74
+    "wallet": 165.97,
+    "available": 15.15
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 10.085,
-  "btc_d": 53.951,
-  "eth_d": 10.828,
-  "eth_price": 1491.2,
-  "eth_btc": 0.03314,
+  "usdt_d": 10.115,
+  "btc_d": 53.851,
+  "eth_d": 10.854,
+  "eth_price": 1493.1,
+  "eth_btc": 0.03317,
   "recent_events": [
     "2026-12-21 12:28:08,45694.9,RISK_WARN,⚠️ [사이징 경고] '딥롱' 풀시드 진입 시 손절까지 리스크 955% (목표 13%). 진입이 손절에서 멀다 — 자리 재검토 필요(크기는 안 줄이고 풀시드 유지).",
     "2026-12-21 12:28:09,45694.9,TG_CONNECTED,live",
