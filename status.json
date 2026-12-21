@@ -1,29 +1,21 @@
 {
-  "time": "2026-12-22 05:24:51",
-  "price": 44745.0,
+  "time": "2026-12-22 05:29:51",
+  "price": 44582.8,
   "mode": "live",
   "bot_version": "v1226",
   "plan_version": "autopull-v1251-flat-observe",
   "plans": [],
-  "positions": [
-    {
-      "side": "LONG",
-      "size": 0.225,
-      "entry": 45062.3,
-      "mark": 44748.0,
-      "pnl": -70.72
-    }
-  ],
+  "positions": [],
   "wallet": {
-    "wallet": 165.11,
+    "wallet": 1.49,
     "available": 1.49
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 10.001,
+  "usdt_d": 10.008,
   "btc_d": 52.99,
-  "eth_d": 10.62,
-  "eth_price": 1475.1,
-  "eth_btc": 0.03296,
+  "eth_d": 10.615,
+  "eth_price": 1471.4,
+  "eth_btc": 0.03292,
   "recent_events": [
     "2026-12-21 23:07:57,45097.1,ALERT,\"DN_45100 / 🔔 [딥롱] 45,100 하향 — 손절(45,000) 접근. 지지 실패 갈림목.\"",
     "2026-12-21 23:18:09,45100.0,ALERT,\"DN_45100 / 🔔 [딥롱] 45,100 하향 — 손절(45,000) 접근. 지지 실패 갈림목.\"",
