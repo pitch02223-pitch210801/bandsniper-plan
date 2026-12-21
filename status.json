@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 12:12:50",
-  "price": 45727.2,
+  "time": "2026-12-21 12:17:50",
+  "price": 45720.0,
   "mode": "live",
   "bot_version": "v1225",
   "plan_version": "autopull-v1250-adopt-long-dipbuy",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.029,
       "entry": 45579.2,
-      "mark": 45731.6,
-      "pnl": 4.42
+      "mark": 45717.3,
+      "pnl": 4.0
     }
   ],
   "wallet": {
