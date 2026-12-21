@@ -3,27 +3,9 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-21 11:56 대표님 수동 롱 진입(딥매수: 엔딩다이고널+추세하단+0.382(45,647)+다이버전스 4중 컨플루언스. USDT.D 미확인=전술 반등 롱, B급). 봇 인수(adopt)로 관리. 손절 45,000(지지 무효선)·반익반본. ★소프트손절이라 대표님 수동 Stop-Market 45,000 병행 권고(봇 인수 전 공백 대비). 신규/추가 없음(더미 사다리). 라이브는 서버 live_switch(대표님 소유)가 결정. 스코어카드 #2.",
-  "_version": "autopull-v1250-adopt-long-dipbuy",
-  "alerts": [
-    { "id": "DN_45100", "price": 45100, "dir": "down", "cooldown_sec": 600, "msg": "🔔 [딥롱] 45,100 하향 — 손절(45,000) 접근. 지지 실패 갈림목." },
-    { "id": "UP_46500", "price": 46500, "dir": "up", "cooldown_sec": 600, "msg": "🔔 [딥롱] 46,500 상향 — 1차 익절존 도달(30%+본절)." }
-  ],
-  "plans": [
-    {
-      "name": "딥롱",
-      "side": "long",
-      "adopt": true,
-      "arm_at": { "price": 45700, "dir": "down", "msg": "[딥롱] arm (adopt라 미사용)" },
-      "ladder": [
-        { "id": "DUMMY", "price": 999999, "mode": "break", "size": 1.0, "msg": "더미(미체결 — adopt 전용)" }
-      ],
-      "stop": { "price": 45000, "msg": "🔴 [딥롱] 45,000 손절 — 지지 실패. 롱 전량 정리." },
-      "targets": [
-        { "id": "TP1", "price": 46500, "close_pct": 0.3, "breakeven": true, "msg": "🟢 [딥롱] 46,500 1차 익절 30% + 손절 본절(평단)로 이동. 공짜 포지션." },
-        { "id": "TP2", "price": 47470, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [딥롱] 47,470 2차 익절 — 남은 절반 + 본절 유지. 마지막은 본절 러너(반익반본)." }
-      ]
-    }
-  ],
+  "_note": "2026-12-21 20:05 #2 딥롱 손절 종료(44,965 체결, 실현 -$30, 지갑 242). 무포 관망. 플랜 전체 비움(plans/alerts 없음) — 대표님 지시. 손절후 FOMO 금지(교훈22). 재진입은 USDT.D 0.382(10.24) 거부 확인 + BTC 되찾음 확인된 신규 셋업만. 라이브는 서버 live_switch(대표님 소유)가 결정.",
+  "_version": "autopull-v1251-flat-observe",
+  "alerts": [],
+  "plans": [],
   "command": null
 }
