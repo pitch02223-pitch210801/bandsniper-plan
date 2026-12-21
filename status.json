@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 17:28:40",
-  "price": 45496.1,
+  "time": "2026-12-21 17:33:41",
+  "price": 45558.2,
   "mode": "live",
   "bot_version": "v1226",
   "plan_version": "autopull-v1250-adopt-long-dipbuy",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.029,
       "entry": 45579.2,
-      "mark": 45508.4,
-      "pnl": -2.05
+      "mark": 45558.2,
+      "pnl": -0.61
     }
   ],
   "wallet": {
@@ -21,11 +21,11 @@
     "available": 141.09
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 10.021,
-  "btc_d": 54.032,
-  "eth_d": 10.846,
-  "eth_price": 1502.8,
-  "eth_btc": 0.03303,
+  "usdt_d": 10.026,
+  "btc_d": 54.013,
+  "eth_d": 10.855,
+  "eth_price": 1505.6,
+  "eth_btc": 0.03306,
   "recent_events": [
     "2026-12-21 10:52:36,46056.0,TG_CONNECTED,live",
     "2026-12-21 11:02:43,46105.5,RELOAD,0 plans / kept []",
