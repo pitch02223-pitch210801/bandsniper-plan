@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1225"   # ← 코드 auto-pull 버전 비교 마커. v1225: status에 USDT.D/BTC.D 추가(코인게코, 읽기전용). v1224: 경우2 사이징=항상 풀시드(크기축소 폐기), 리스크13%는 진입위치로. v1223: 시드=실지갑.
+BOT_VERSION = "v1226"   # ← 코드 auto-pull 버전 비교 마커. v1226: status에 ETH.D/ETH가격/ETH-BTC비율 추가(상대강세 측정). v1225: USDT.D/BTC.D 추가. v1224: 경우2=항상 풀시드. v1223: 시드=실지갑.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -74,8 +74,8 @@ def get_price():
         except Exception: pass
     return None
 
-# USDT.D(테더 도미넌스)/BTC.D — Claude 라이브 조회용(코인게코 global). 캐시 240s. 실패해도 봇 영향 X(읽기전용).
-_usdtd = {"usdt": None, "btc": None, "ts": 0.0}
+# USDT.D/BTC.D/ETH.D — Claude 라이브 조회용(코인게코 global). 캐시 240s. 실패해도 봇 영향 X(읽기전용).
+_usdtd = {"usdt": None, "btc": None, "eth": None, "ts": 0.0}
 def get_usdt_d():
     try:
         if _usdtd["usdt"] is not None and time.time() - _usdtd["ts"] < 240:
@@ -85,9 +85,26 @@ def get_usdt_d():
             mcp = r.json()["data"]["market_cap_percentage"]
             _usdtd["usdt"] = round(float(mcp.get("usdt", 0)), 3)
             _usdtd["btc"] = round(float(mcp.get("btc", 0)), 3)
+            _usdtd["eth"] = round(float(mcp.get("eth", 0)), 3)
             _usdtd["ts"] = time.time()
     except Exception: pass
     return _usdtd["usdt"], _usdtd["btc"]
+
+# ETH/BTC 비율 + ETH 가격 — 상대강세 측정용(코인게코 simple/price). 캐시 240s. 실패해도 봇 영향 X.
+_ethbtc = {"ratio": None, "eth": None, "ts": 0.0}
+def get_eth_btc():
+    try:
+        if _ethbtc["ratio"] is not None and time.time() - _ethbtc["ts"] < 240:
+            return _ethbtc["ratio"], _ethbtc["eth"]
+        r = requests.get("https://api.coingecko.com/api/v3/simple/price?ids=ethereum,bitcoin&vs_currencies=usd", timeout=8)
+        if r.status_code == 200:
+            j = r.json(); ethp = float(j["ethereum"]["usd"]); btcp = float(j["bitcoin"]["usd"])
+            if btcp > 0:
+                _ethbtc["ratio"] = round(ethp / btcp, 5)
+                _ethbtc["eth"] = round(ethp, 1)
+                _ethbtc["ts"] = time.time()
+    except Exception: pass
+    return _ethbtc["ratio"], _ethbtc["eth"]
 
 def tg(cfg, text):
     tok = cfg.get("tg_token"); chat = cfg.get("tg_chat_id")
@@ -149,10 +166,14 @@ def push_status(cfg, px, plans, exec_mode, bx, cum_pnl):
         ud = bd = None
         try: ud, bd = get_usdt_d()
         except Exception: pass
+        ethbtc = ethp = None
+        try: ethbtc, ethp = get_eth_btc()
+        except Exception: pass
         status = {"time": now(), "price": px, "mode": exec_mode, "bot_version": BOT_VERSION,
                   "plan_version": cfg.get("_version"), "plans": [pl.get("name") for pl in plans],
                   "positions": poss, "wallet": wal, "cum_pnl_sim": round(cum_pnl, 2),
-                  "usdt_d": ud, "btc_d": bd, "recent_events": evs}
+                  "usdt_d": ud, "btc_d": bd, "eth_d": _usdtd["eth"], "eth_price": ethp, "eth_btc": ethbtc,
+                  "recent_events": evs}
         body = json.dumps(status, ensure_ascii=False, indent=2)
         url = f"https://api.github.com/repos/{repo}/contents/status.json"
         hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github+json"}
