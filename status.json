@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 12:17:50",
-  "price": 45720.0,
+  "time": "2026-12-21 12:22:50",
+  "price": 45748.4,
   "mode": "live",
   "bot_version": "v1225",
   "plan_version": "autopull-v1250-adopt-long-dipbuy",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.029,
       "entry": 45579.2,
-      "mark": 45717.3,
-      "pnl": 4.0
+      "mark": 45756.7,
+      "pnl": 5.15
     }
   ],
   "wallet": {
@@ -21,8 +21,8 @@
     "available": 141.09
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.993,
-  "btc_d": 54.034,
+  "usdt_d": 9.982,
+  "btc_d": 54.043,
   "recent_events": [
     "2026-12-21 09:42:14,46083.3,ALERT,\"DN_46112 / 🔔 [알림] 46,112 하향 — 반등 저점(0) 이탈. 되돌림 무효=하락 재개. 44,584→41k→진공→36~37k박스(롱 후보).\"",
     "2026-12-21 10:52:34,46062.4,START,1 plans / mode live / seed 200 lev 10",
