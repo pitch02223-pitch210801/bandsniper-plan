@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 22:14:10",
-  "price": 45079.0,
+  "time": "2026-12-21 22:19:10",
+  "price": 45020.1,
   "mode": "live",
   "bot_version": "v1226",
   "plan_version": "autopull-v1251-flat-observe",
@@ -10,8 +10,8 @@
       "side": "LONG",
       "size": 0.225,
       "entry": 45062.3,
-      "mark": 45088.2,
-      "pnl": 5.82
+      "mark": 45024.9,
+      "pnl": -8.42
     }
   ],
   "wallet": {
@@ -19,11 +19,11 @@
     "available": 1.49
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 10.111,
-  "btc_d": 53.932,
-  "eth_d": 10.822,
-  "eth_price": 1488.5,
-  "eth_btc": 0.03301,
+  "usdt_d": 10.107,
+  "btc_d": 53.937,
+  "eth_d": 10.821,
+  "eth_price": 1487.2,
+  "eth_btc": 0.03299,
   "recent_events": [
     "2026-12-21 20:15:16,45105.1,RELOAD,0 plans / kept []",
     "2026-12-21 20:27:53,45095.9,ALERT,\"DN_45100 / 🔔 [딥롱] 45,100 하향 — 손절(45,000) 접근. 지지 실패 갈림목.\"",
