@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1224"   # ← 코드 auto-pull 버전 비교 마커. v1224: 경우2 사이징=항상 풀시드(크기축소 폐기), 리스크13%는 진입위치로. v1223: 시드=실지갑.
+BOT_VERSION = "v1225"   # ← 코드 auto-pull 버전 비교 마커. v1225: status에 USDT.D/BTC.D 추가(코인게코, 읽기전용). v1224: 경우2 사이징=항상 풀시드(크기축소 폐기), 리스크13%는 진입위치로. v1223: 시드=실지갑.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -74,6 +74,21 @@ def get_price():
         except Exception: pass
     return None
 
+# USDT.D(테더 도미넌스)/BTC.D — Claude 라이브 조회용(코인게코 global). 캐시 240s. 실패해도 봇 영향 X(읽기전용).
+_usdtd = {"usdt": None, "btc": None, "ts": 0.0}
+def get_usdt_d():
+    try:
+        if _usdtd["usdt"] is not None and time.time() - _usdtd["ts"] < 240:
+            return _usdtd["usdt"], _usdtd["btc"]
+        r = requests.get("https://api.coingecko.com/api/v3/global", timeout=8)
+        if r.status_code == 200:
+            mcp = r.json()["data"]["market_cap_percentage"]
+            _usdtd["usdt"] = round(float(mcp.get("usdt", 0)), 3)
+            _usdtd["btc"] = round(float(mcp.get("btc", 0)), 3)
+            _usdtd["ts"] = time.time()
+    except Exception: pass
+    return _usdtd["usdt"], _usdtd["btc"]
+
 def tg(cfg, text):
     tok = cfg.get("tg_token"); chat = cfg.get("tg_chat_id")
     if not tok or not chat or str(tok).startswith("<"): return False
@@ -131,9 +146,13 @@ def push_status(cfg, px, plans, exec_mode, bx, cum_pnl):
                 b = bx.balance()
                 if b: wal = {"wallet": round(b.get("wallet", 0), 2), "available": round(b.get("available", 0), 2)}
         except Exception: pass
+        ud = bd = None
+        try: ud, bd = get_usdt_d()
+        except Exception: pass
         status = {"time": now(), "price": px, "mode": exec_mode, "bot_version": BOT_VERSION,
                   "plan_version": cfg.get("_version"), "plans": [pl.get("name") for pl in plans],
-                  "positions": poss, "wallet": wal, "cum_pnl_sim": round(cum_pnl, 2), "recent_events": evs}
+                  "positions": poss, "wallet": wal, "cum_pnl_sim": round(cum_pnl, 2),
+                  "usdt_d": ud, "btc_d": bd, "recent_events": evs}
         body = json.dumps(status, ensure_ascii=False, indent=2)
         url = f"https://api.github.com/repos/{repo}/contents/status.json"
         hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github+json"}
