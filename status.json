@@ -1,14 +1,22 @@
 {
-  "time": "2026-12-21 11:52:47",
-  "price": 45708.7,
+  "time": "2026-12-21 11:57:47",
+  "price": 45591.8,
   "mode": "live",
   "bot_version": "v1225",
   "plan_version": "autopull-v1249-flat-observe",
   "plans": [],
-  "positions": [],
+  "positions": [
+    {
+      "side": "LONG",
+      "size": 0.029,
+      "entry": 45579.2,
+      "mark": 45588.7,
+      "pnl": 0.27
+    }
+  ],
   "wallet": {
-    "wallet": 273.4,
-    "available": 273.4
+    "wallet": 272.74,
+    "available": 141.09
   },
   "cum_pnl_sim": 0.0,
   "usdt_d": 9.997,
