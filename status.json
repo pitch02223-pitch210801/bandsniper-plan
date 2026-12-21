@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-21 19:43:54",
-  "price": 45191.3,
+  "time": "2026-12-21 19:48:54",
+  "price": 45182.9,
   "mode": "live",
   "bot_version": "v1226",
   "plan_version": "autopull-v1250-adopt-long-dipbuy",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.059,
       "entry": 45472.0,
-      "mark": 45191.2,
-      "pnl": -16.56
+      "mark": 45184.6,
+      "pnl": -16.95
     }
   ],
   "wallet": {
@@ -24,8 +24,8 @@
   "usdt_d": 10.088,
   "btc_d": 53.92,
   "eth_d": 10.825,
-  "eth_price": 1491.8,
-  "eth_btc": 0.03303,
+  "eth_price": 1493.1,
+  "eth_btc": 0.03304,
   "recent_events": [
     "2026-12-21 11:02:43,46105.5,RELOAD,0 plans / kept []",
     "2026-12-21 11:11:19,46148.2,ALERT,\"DN_46150 / 🔔 [#7] 46,150 하향 — 손절(46,000) 접근. 돌파 리테스트 or 실패 갈림목.\"",
