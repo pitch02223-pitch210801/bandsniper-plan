@@ -3,13 +3,9 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-21 10:58 대표님 지시로 #7 플랜 전부 비움(관망 모드). #7 돌파롱은 12/20 23:00 46,000 손절로 종료(스코어카드 #1=규율 O). 지금 FLAT. 4H 삼각수렴 분출 대기 — 전략은 분출 방향(44,800 아래 or 48,000 위) 확정 후 대표님과 새로 수립. 봇은 체결 안 함(plans 비움), 알림만. 라이브는 서버 live_switch(대표님 소유)가 결정.",
-  "_version": "autopull-v1248-observe-triangle",
-  "alerts": [
-    { "id": "DN_44800", "price": 44800, "dir": "down", "cooldown_sec": 900, "msg": "🔔 삼각 하단 44,800 이탈 — 아래 분출 후보. USDT.D 치솟으면 숏 검토(대표님 확인)." },
-    { "id": "UP_48000", "price": 48000, "dir": "up", "cooldown_sec": 900, "msg": "🔔 삼각 상단 48,000 돌파 — 위 분출 후보. USDT.D 꺾이면 롱 검토(대표님 확인)." },
-    { "id": "DN_42400", "price": 42400, "dir": "down", "cooldown_sec": 900, "msg": "🔔 42,400 이탈 — 강세(C-up) 카운트 하드 무효. 하락 재개 가능." }
-  ],
+  "_note": "2026-12-21 11:00 관망(백지). #7 손절 종료 후 FLAT. ★원칙(대표님): 포지션 정리되면 기존 계획 즉시 비우고 관망한다. 아직 컨펌 안 된 셋업(삼각수렴 등)은 봇에 안 넣는다 — 분출 방향이 실제로 확정된 뒤 대표님과 새 플랜 수립 후에만 넣는다. 지금 봇은 상태 모니터링(status.json: 가격·USDT.D·지갑)만, 체결·알림 없음. 라이브는 서버 live_switch(대표님 소유)가 결정.",
+  "_version": "autopull-v1249-flat-observe",
+  "alerts": [],
   "plans": [],
   "command": null
 }
