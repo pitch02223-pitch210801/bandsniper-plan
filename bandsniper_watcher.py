@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1226"   # ← 코드 auto-pull 버전 비교 마커. v1226: status에 ETH.D/ETH가격/ETH-BTC비율 추가(상대강세 측정). v1225: USDT.D/BTC.D 추가. v1224: 경우2=항상 풀시드. v1223: 시드=실지갑.
+BOT_VERSION = "v1227"   # ← 코드 auto-pull 버전 비교 마커. v1227: 리로드 시 alerts 갱신+쿨다운 초기화(옛 플랜 알림 계속 발사 버그 수정). v1226: ETH지표 추가. v1225: USDT.D/BTC.D. v1224: 경우2=항상 풀시드.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -557,6 +557,8 @@ def main():
                     if newcfg.get(k): cfg[k] = newcfg[k]
                 cfg["command"] = newcfg.get("command")   # 수동 명령(플랜파일에 실려옴)
                 cfg["_version"] = newcfg.get("_version")  # v1221: 핫리로드 시 버전표시 갱신(status.json plan_version 정확히)
+                cfg["alerts"] = newcfg.get("alerts", [])  # v1227: 리로드 시 알림도 갱신(안 하면 옛 플랜 알림이 메모리에 남아 계속 발사되는 버그)
+                alert_last.clear()                        # v1227: 쿨다운 상태도 초기화(새 플랜 알림이 쿨다운에 막히지 않게)
                 last = px; cfg_mtime = m
                 nm = " / ".join(p["name"] for p in plans) if plans else "없음"
                 keptmsg = f"\n유지된 포지션: {', '.join(kept)}" if kept else ""
