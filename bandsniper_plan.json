@@ -3,9 +3,25 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-21 20:05 #2 딥롱 손절 종료(44,965 체결, 실현 -$30, 지갑 242). 무포 관망. 플랜 전체 비움(plans/alerts 없음) — 대표님 지시. 손절후 FOMO 금지(교훈22). 재진입은 USDT.D 0.382(10.24) 거부 확인 + BTC 되찾음 확인된 신규 셋업만. 라이브는 서버 live_switch(대표님 소유)가 결정.",
-  "_version": "autopull-v1251-flat-observe",
+  "_note": "2026-12-22 거미줄 눌림롱(교훈26 좋은타점). arm 45,050 하향이탈 시 ladder 무장 → touch 진입 1차 44,800·2차 44,600(각 50%, 풀시드 0.269). 평단 44,700, 손절 44,350(바닥 44,413 밑, 리스크 7.8%). 반익반본 TP1 45,400(40%+본절)·TP2 46,000(50%+본절)·러너 46,450+. 봇은 가격만 봄(USDT.D 못 봄) — 44,413 깨고 내려가는 중이면 샀다 바로 손절(7.8% 묶임). 라이브는 서버 live_switch(대표님 소유)가 결정.",
+  "_version": "autopull-v1252-cobweb-dip-long",
   "alerts": [],
-  "plans": [],
+  "plans": [
+    {
+      "name": "거미줄눌림롱",
+      "side": "long",
+      "adopt": false,
+      "arm_at": { "price": 45050, "dir": "down", "msg": "🟡 [거미줄] 45,050 하향 — 진입 ladder 무장. 44,800/44,600 touch 대기." },
+      "ladder": [
+        { "id": "T1", "price": 44800, "mode": "touch", "size": 0.5, "msg": "🟢 [거미줄] 1차 진입 44,800 (반반 절반)." },
+        { "id": "T2", "price": 44600, "mode": "touch", "size": 0.5, "msg": "🟢 [거미줄] 2차 진입 44,600 (반반 완성, 평단 44,700)." }
+      ],
+      "stop": { "price": 44350, "msg": "🔴 [거미줄] 44,350 손절 — 바닥(44,413) 이탈. 롱 전량 정리." },
+      "targets": [
+        { "id": "TP1", "price": 45400, "close_pct": 0.4, "breakeven": true, "msg": "🟢 [거미줄] 45,400 1차 익절 40% + 손절 본절(평단 44,700)로 이동. 공짜 포지션." },
+        { "id": "TP2", "price": 46000, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [거미줄] 46,000 2차 익절 50% + 본절 유지. 러너 46,450+ (반익반본)." }
+      ]
+    }
+  ],
   "command": null
 }
