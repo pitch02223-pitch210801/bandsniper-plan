@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 23:42:23",
-  "price": 46500.0,
+  "time": "2026-12-23 23:47:24",
+  "price": 46553.9,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1261-signaltest-readopt-avg46909",
@@ -10,22 +10,22 @@
   "positions": [
     {
       "side": "LONG",
-      "size": 0.234,
+      "size": 0.117,
       "entry": 46370.0,
-      "mark": 46502.3,
-      "pnl": 30.96
+      "mark": 46569.8,
+      "pnl": 23.38
     }
   ],
   "wallet": {
-    "wallet": 1099.56,
-    "available": 19.9
+    "wallet": 1113.68,
+    "available": 573.85
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.735,
-  "btc_d": 53.736,
-  "eth_d": 10.504,
-  "eth_price": 1487.4,
-  "eth_btc": 0.03207,
+  "usdt_d": 9.768,
+  "btc_d": 53.708,
+  "eth_d": 10.477,
+  "eth_price": 1491.7,
+  "eth_btc": 0.03208,
   "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-23 15:21:58,47212.0,RELOAD,1 plans / kept []",
