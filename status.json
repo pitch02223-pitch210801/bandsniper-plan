@@ -1,9 +1,9 @@
 {
-  "time": "2026-12-23 15:21:25",
-  "price": 47180.0,
+  "time": "2026-12-23 15:26:25",
+  "price": 47254.5,
   "mode": "live",
   "bot_version": "v1228",
-  "plan_version": "autopull-v1254-adopt-signaltest-long",
+  "plan_version": "autopull-v1255-adopt-signaltest-long-fix",
   "plans": [
     "신호테스트롱"
   ],
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.125,
       "entry": 47131.8,
-      "mark": 47180.0,
-      "pnl": 6.03
+      "mark": 47252.2,
+      "pnl": 15.05
     }
   ],
   "wallet": {
@@ -21,20 +21,20 @@
     "available": 613.83
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.652,
-  "btc_d": 53.874,
-  "eth_d": 10.574,
-  "eth_price": 1523.2,
+  "usdt_d": 9.638,
+  "btc_d": 53.893,
+  "eth_d": 10.576,
+  "eth_price": 1523.5,
   "eth_btc": 0.03228,
   "usdtd_dir": "flat",
   "recent_events": [
-    "2026-12-22 10:59:11,44962.6,START,0 plans / mode live / seed 200 lev 10",
-    "2026-12-22 10:59:12,44965.8,TG_CONNECTED,live",
     "2026-12-22 11:14:22,45027.3,RELOAD,1 plans / kept []",
     "2026-12-22 11:34:27,45560.1,RELOAD,0 plans / kept []",
     "2026-12-23 12:00:59,47435.5,START,0 plans / mode live / seed 200 lev 10",
     "2026-12-23 12:01:01,47429.3,TG_CONNECTED,live",
     "2026-12-23 15:06:54,47130.3,RELOAD,1 plans / kept []",
-    "2026-12-23 15:07:10,47115.5,ARM,(adopt라 미사용)"
+    "2026-12-23 15:07:10,47115.5,ARM,(adopt라 미사용)",
+    "2026-12-23 15:21:58,47212.0,RELOAD,1 plans / kept []",
+    "2026-12-23 15:21:59,47212.0,ADOPT,🤝 [신호테스트롱] 기존 롱 포지션 인수 0.1250 @47131.8 — 봇이 손절(46645)·익절·러너 관리 시작."
   ]
 }
