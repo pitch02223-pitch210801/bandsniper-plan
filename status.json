@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 14:06:17",
-  "price": 47229.5,
+  "time": "2026-12-23 14:11:17",
+  "price": 47135.8,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1253-flat-observe",
@@ -14,7 +14,7 @@
   "usdt_d": 9.633,
   "btc_d": 53.891,
   "eth_d": 10.564,
-  "eth_price": 1522.6,
+  "eth_price": 1520.2,
   "eth_btc": 0.03226,
   "usdtd_dir": "rising",
   "recent_events": [
