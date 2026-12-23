@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading
 import requests
 
-BOT_VERSION = "v1227"   # ← 코드 auto-pull 버전 비교 마커. v1227: 리로드 시 alerts 갱신+쿨다운 초기화(옛 플랜 알림 계속 발사 버그 수정). v1226: ETH지표 추가. v1225: USDT.D/BTC.D. v1224: 경우2=항상 풀시드.
+BOT_VERSION = "v1228"   # ← 코드 auto-pull 버전 비교 마커. v1228: USDT.D 진입게이트(rung/plan에 usdtd_gate: falling=롱/rising=숏 → 봇이 심판 자동확인). status에 usdtd_dir 추가. v1227: 리로드 alerts 갱신버그 수정. v1226: ETH지표.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -106,6 +106,31 @@ def get_eth_btc():
     except Exception: pass
     return _ethbtc["ratio"], _ethbtc["eth"]
 
+# USDT.D 방향 추적 — 진입 게이트용(v1228). 봇이 심판(USDT.D)을 스스로 확인해서
+#   롱=하락중일 때만 / 숏=상승중일 때만 진입하게. 느린 심판이라 ~분 단위로 충분.
+_usdtd_hist = []   # [(ts, val)] 최근 ~30분
+def record_usdtd(val):
+    if val is None: return
+    t = time.time()
+    if (not _usdtd_hist) or abs(_usdtd_hist[-1][1] - val) > 1e-6 or (t - _usdtd_hist[-1][0] >= 60):
+        _usdtd_hist.append((t, val))
+    cutoff = t - 1800
+    while len(_usdtd_hist) > 2 and _usdtd_hist[0][0] < cutoff:
+        _usdtd_hist.pop(0)
+
+def usdtd_dir(lookback_sec=600, eps=0.015):
+    # 'rising' / 'falling' / 'flat' / None(판단불가=샘플부족)
+    if not _usdtd_hist: return None
+    t = time.time(); cur = _usdtd_hist[-1][1]; past = None
+    for ts, v in _usdtd_hist:
+        if t - ts >= lookback_sec: past = v   # lookback보다 오래된 것 중 가장 최근
+    if past is None:
+        if t - _usdtd_hist[0][0] >= 300: past = _usdtd_hist[0][1]  # 최소 5분 span이면 가장 오래된 걸로
+        else: return "flat"                                        # 아직 판단할 만큼 안 쌓임 → 게이트 보류
+    if cur - past > eps: return "rising"
+    if past - cur > eps: return "falling"
+    return "flat"
+
 def tg(cfg, text):
     tok = cfg.get("tg_token"); chat = cfg.get("tg_chat_id")
     if not tok or not chat or str(tok).startswith("<"): return False
@@ -173,6 +198,7 @@ def push_status(cfg, px, plans, exec_mode, bx, cum_pnl):
                   "plan_version": cfg.get("_version"), "plans": [pl.get("name") for pl in plans],
                   "positions": poss, "wallet": wal, "cum_pnl_sim": round(cum_pnl, 2),
                   "usdt_d": ud, "btc_d": bd, "eth_d": _usdtd["eth"], "eth_price": ethp, "eth_btc": ethbtc,
+                  "usdtd_dir": usdtd_dir(),
                   "recent_events": evs}
         body = json.dumps(status, ensure_ascii=False, indent=2)
         url = f"https://api.github.com/repos/{repo}/contents/status.json"
@@ -541,6 +567,8 @@ def main():
         try: open(HB, "w").write(now() + f"  {px:.1f}  [{exec_mode}] sim {sim_trades}/{max_trades} pnl{sim_total_pnl:+.1f}  " + " | ".join(f"{p['name'][:8]}:{s['phase']}" for p, s in zip(plans, pstate)))
         except Exception: pass
         hist.append((time.time(), px)); v = velocity(px)
+        try: _ud, _ = get_usdt_d(); record_usdtd(_ud)   # v1228: USDT.D 방향추적(진입 게이트용). 캐시라 매틱 호출 OK
+        except Exception: pass
 
         # ---- 핫리로드 (상태보존) ----
         try: m = os.path.getmtime(CFG)
@@ -683,6 +711,16 @@ def main():
                                     if time.time() - rs["since"] >= hold: filled = True; fill_px = px
                                 else:
                                     rs["since"] = None                                                # 아직 눌림 안 옴 — 대기
+                        # v1228: USDT.D 진입 게이트 — 가격 닿아도 심판(USDT.D) 방향 안 맞으면 보류
+                        if filled:
+                            gate = rung.get("usdtd_gate") or plan.get("usdtd_gate")
+                            if gate:
+                                dirn = usdtd_dir()
+                                if dirn != gate:
+                                    filled = False
+                                    if not rs.get("gate_notified"):
+                                        tg(cfg, f"🟡 [{plan['name']}] {rung['price']:.0f} 가격 도달 — USDT.D 게이트({gate}) 대기(현재 {dirn}). 맞으면 자동 진입.")
+                                        rs["gate_notified"] = True
                         if filled:
                             warn = "" if mode == "touch" else ("\n⚠️ (직전 급등/급락 — 신중)" if abs(v) >= vg["max_pct"] else "")
                             fire(plan["name"], rung["id"], rung["msg"], px, warn)
