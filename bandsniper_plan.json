@@ -3,8 +3,8 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-23 외부신호 테스트 #1(리딩방 콜 — 우리 셋업 아님, 스코어카드 제외). 대표님 수동 롱 0.125 @47,132(10x) → 봇 인수(adopt). ★손절=대표님 지정 46,645(바닥점, 신호 SL 46,250 아닌 더 타이트). TP1 47,580(50%)+본절·TP2 48,000. 반익반본. 소프트손절이라 대표님 바이낸스 SM 46,645 병행. v1254는 arm이 진입 전 발사돼 adopt 빗나감 → arm 무력화(price 1)로 재배포.",
-  "_version": "autopull-v1255-adopt-signaltest-long-fix",
+  "_note": "2026-12-23 외부신호 테스트 #1(리딩방 콜 — 우리 셋업 아님, 스코어카드 제외). 대표님 수동 롱 0.125 @47,132(10x), 봇 인수(adopt) 중. ★손절 46,645(대표님 바닥점). ★익절 러너 확장(대표님 지시 '48000 짧다'): TP1 47,580·TP2 48,847(←48,000)·TP3 49,580, 각 50%+본절, 최종 러너는 본절 들고 50k+. 반익반본. 소프트손절이라 대표님 바이낸스 SM 46,645 병행.",
+  "_version": "autopull-v1256-signaltest-runner-extend",
   "alerts": [],
   "plans": [
     {
@@ -17,8 +17,9 @@
       ],
       "stop": { "price": 46645, "msg": "🔴 [신호테스트] 46,645 손절(대표님 바닥점) — 이탈 시 롱 전량 정리." },
       "targets": [
-        { "id": "TP1", "price": 47580, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 47,580 1차 익절 50% + 손절 본절(평단) 이동. 공짜 포지션." },
-        { "id": "TP2", "price": 48000, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 48,000 2차 익절 50% + 본절 유지. 러너 반익반본." }
+        { "id": "TP1", "price": 47580, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 47,580 1차 익절 50% + 손절 본절(평단 47,132) 이동. 공짜 포지션." },
+        { "id": "TP2", "price": 48847, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 48,847 2차 익절(남은 50%) + 본절 유지. (0.618/ABC 저항)" },
+        { "id": "TP3", "price": 49580, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 49,580 3차 익절(남은 50%, 전고) + 본절. 최종 러너는 본절 들고 50k+." }
       ]
     }
   ],
