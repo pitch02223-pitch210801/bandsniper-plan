@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 17:56:46",
-  "price": 47284.4,
+  "time": "2026-12-23 18:01:45",
+  "price": 47271.7,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1256-signaltest-runner-extend",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.125,
       "entry": 47131.8,
-      "mark": 47297.0,
-      "pnl": 20.65
+      "mark": 47277.5,
+      "pnl": 18.21
     }
   ],
   "wallet": {
