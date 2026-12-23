@@ -3,23 +3,18 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-23 외부신호 테스트 #1 → 대표님 거미줄 2차 추가(평단조절). 포지션 0.126 @46,909(10x), 손절 46,250 고정(= 경우2 분할, 손절 옮긴 물타기 아님). ★USDT.D rising 전환+삼각 하방분출=심판 베어 역풍이나 대표님 불관점(ABC-C/산타) 홀드. TP1 48,300(0.5~0.618) 반익 50%+본절, 나머지 러너(대표님 파동보며 수동). 플랜명 변경=새 평단 0.126 재인수(adopt). 소프트손절이라 대표님 SM 46,250.",
-  "_version": "autopull-v1261-signaltest-readopt-avg46909",
-  "alerts": [],
+  "_version": "autopull-v1262-nasdaqlong-readopt-avg46370",
   "plans": [
     {
-      "name": "신호테스트롱2",
+      "name": "나스닥롱",
       "side": "long",
       "adopt": true,
-      "arm_at": { "price": 1, "dir": "down", "msg": "(무력화 — adopt 전용)" },
-      "ladder": [
-        { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0, "msg": "더미(미체결 — adopt 전용)" }
-      ],
-      "stop": { "price": 46250, "msg": "🔴 [신호테스트] 46,250 손절 — 고정 무효선. 이탈 시 전량 정리." },
+      "arm_at": { "price": 1, "dir": "down" },
+      "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
+      "stop": { "price": 46200 },
       "targets": [
-        { "id": "TP1", "price": 48300, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 48,300 반익 50%(0.5~0.618 매물대) + 손절 본절(46,909) 이동. 나머지 러너(대표님 수동)." }
+        { "id": "TP1", "price": 46950, "close_pct": 0.5, "breakeven": true, "msg": "반익 50% @46,950 + 러너 본절(46,370)로 스탑 이동. 러너 0.058 파동보며 수동." }
       ]
     }
-  ],
-  "command": null
+  ]
 }
