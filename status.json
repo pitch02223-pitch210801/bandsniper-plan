@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 19:21:55",
-  "price": 47257.9,
+  "time": "2026-12-23 19:26:56",
+  "price": 47221.0,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1260-signaltest-banikbanbon",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.063,
       "entry": 47131.8,
-      "mark": 47257.8,
-      "pnl": 7.94
+      "mark": 47221.0,
+      "pnl": 5.62
     }
   ],
   "wallet": {
@@ -21,12 +21,12 @@
     "available": 902.71
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.628,
+  "usdt_d": 9.627,
   "btc_d": 53.925,
   "eth_d": 10.53,
-  "eth_price": 1517.8,
-  "eth_btc": 0.03213,
-  "usdtd_dir": "falling",
+  "eth_price": 1517.7,
+  "eth_btc": 0.03214,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-23 12:01:01,47429.3,TG_CONNECTED,live",
     "2026-12-23 15:06:54,47130.3,RELOAD,1 plans / kept []",
