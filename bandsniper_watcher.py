@@ -8,10 +8,10 @@ v1206 대비 변경:
      포지션 있는 플랜만 이어받되 감지상태(tagged)는 리셋 → stale 오진입 방지(v1207 44,510 버그).
 v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보존 핫리로드, sim/live, 하트비트, 1초.
 """
-import json, os, time, csv, datetime, collections, base64, threading
+import json, os, time, csv, datetime, collections, base64, threading, re
 import requests
 
-BOT_VERSION = "v1228"   # ← 코드 auto-pull 버전 비교 마커. v1228: USDT.D 진입게이트(rung/plan에 usdtd_gate: falling=롱/rising=숏 → 봇이 심판 자동확인). status에 usdtd_dir 추가. v1227: 리로드 alerts 갱신버그 수정. v1226: ETH지표.
+BOT_VERSION = "v1264"   # ← 코드 auto-pull 버전 비교 마커. v1264: 텔레그램 중복억제(숫자뺀 모양 같은 메시지 180초 내 재발사 금지, 파일기반→재시작·중복실행 도배 차단). v1228: USDT.D 진입게이트(rung/plan에 usdtd_gate: falling=롱/rising=숏 → 봇이 심판 자동확인). status에 usdtd_dir 추가. v1227: 리로드 alerts 갱신버그 수정. v1226: ETH지표.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -131,9 +131,25 @@ def usdtd_dir(lookback_sec=600, eps=0.015):
     if past - cur > eps: return "falling"
     return "flat"
 
-def tg(cfg, text):
+TG_DEDUP = os.path.join(HERE, "tg_sent.json")
+def tg(cfg, text, dedup_sec=180):
     tok = cfg.get("tg_token"); chat = cfg.get("tg_chat_id")
     if not tok or not chat or str(tok).startswith("<"): return False
+    # v1264: 중복 억제 — 숫자(현재가·잔고 등)를 뺀 '모양'이 같은 메시지를 dedup_sec 안에 또 보내지 않는다.
+    #        파일 기반이라 재시작·중복 프로세스가 같은 '시작/LIVE' 알림을 수십 번 도배하는 걸 막는다.
+    try:
+        key = re.sub(r"[\d.,]+", "#", text)[:200]
+        t = time.time(); sent = {}
+        if os.path.exists(TG_DEDUP):
+            try: sent = json.load(open(TG_DEDUP, encoding="utf-8"))
+            except Exception: sent = {}
+        sent = {k: v for k, v in sent.items() if t - v < 3600}  # 1시간 넘은 기록은 정리
+        if t - sent.get(key, 0) < dedup_sec:
+            return True   # 같은 모양 최근에 보냄 → 조용히 스킵(보낸 것으로 간주)
+        sent[key] = t
+        try: json.dump(sent, open(TG_DEDUP, "w"))
+        except Exception: pass
+    except Exception: pass
     try:
         requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
                       data={"chat_id": chat, "text": text}, timeout=8); return True
