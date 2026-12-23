@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 23:27:20",
-  "price": 46785.6,
+  "time": "2026-12-23 23:32:21",
+  "price": 46589.9,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1261-signaltest-readopt-avg46909",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.126,
       "entry": 46908.9,
-      "mark": 46772.4,
-      "pnl": -17.2
+      "mark": 46594.5,
+      "pnl": -39.61
     }
   ],
   "wallet": {
@@ -24,8 +24,8 @@
   "usdt_d": 9.702,
   "btc_d": 53.799,
   "eth_d": 10.53,
-  "eth_price": 1501.0,
-  "eth_btc": 0.03213,
+  "eth_price": 1497.7,
+  "eth_btc": 0.03215,
   "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-23 15:07:10,47115.5,ARM,(adopt라 미사용)",
