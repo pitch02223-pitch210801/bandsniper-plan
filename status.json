@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-24 00:28:27",
-  "price": 46321.8,
+  "time": "2026-12-24 00:29:27",
+  "price": 46320.7,
   "mode": "live",
-  "bot_version": "v1228",
+  "bot_version": "v1264",
   "plan_version": "autopull-v1263-blank-disarm",
   "plans": [],
   "positions": [
@@ -10,8 +10,8 @@
       "side": "LONG",
       "size": 0.118,
       "entry": 46262.0,
-      "mark": 46339.0,
-      "pnl": 9.09
+      "mark": 46333.9,
+      "pnl": 8.49
     }
   ],
   "wallet": {
@@ -22,17 +22,17 @@
   "usdt_d": 9.786,
   "btc_d": 53.636,
   "eth_d": 10.496,
-  "eth_price": 1490.4,
-  "eth_btc": 0.0322,
+  "eth_price": 1490.2,
+  "eth_btc": 0.03221,
   "usdtd_dir": "flat",
   "recent_events": [
-    "2026-12-24 00:22:46,46176.0,TG_CONNECTED,live",
-    "2026-12-24 00:22:53,46211.0,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:22:55,46211.0,TG_CONNECTED,live",
     "2026-12-24 00:23:16,46199.6,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:23:17,46199.6,TG_CONNECTED,live",
     "2026-12-24 00:23:24,46224.9,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:23:26,46223.0,TG_CONNECTED,live",
-    "2026-12-24 00:24:23,46286.2,RELOAD,0 plans / kept []"
+    "2026-12-24 00:24:23,46286.2,RELOAD,0 plans / kept []",
+    "2026-12-24 00:29:25,46335.6,START,0 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:29:26,46320.7,TG_CONNECTED,live"
   ]
 }
