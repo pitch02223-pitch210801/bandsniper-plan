@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 21:37:09",
-  "price": 47346.3,
+  "time": "2026-12-23 21:42:10",
+  "price": 47323.1,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1260-signaltest-banikbanbon",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.063,
       "entry": 47131.8,
-      "mark": 47350.7,
-      "pnl": 13.79
+      "mark": 47330.4,
+      "pnl": 12.51
     }
   ],
   "wallet": {
