@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-23 14:11:17",
-  "price": 47135.8,
+  "time": "2026-12-23 14:16:18",
+  "price": 47156.8,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1253-flat-observe",
@@ -11,11 +11,11 @@
     "available": 1202.97
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.633,
-  "btc_d": 53.891,
-  "eth_d": 10.564,
-  "eth_price": 1520.2,
-  "eth_btc": 0.03226,
+  "usdt_d": 9.649,
+  "btc_d": 53.874,
+  "eth_d": 10.566,
+  "eth_price": 1521.4,
+  "eth_btc": 0.03228,
   "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-22 09:51:17,45080.1,ALERT,\"DN_45100 / 🔔 [딥롱] 45,100 하향 — 손절(45,000) 접근. 지지 실패 갈림목.\"",
