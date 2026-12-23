@@ -1,40 +1,32 @@
 {
-  "time": "2026-12-24 00:17:27",
-  "price": 46380.9,
+  "time": "2026-12-24 00:20:29",
+  "price": 46201.0,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1262-nasdaqlong-readopt-avg46370",
   "plans": [
     "나스닥롱"
   ],
-  "positions": [
-    {
-      "side": "LONG",
-      "size": 0.059,
-      "entry": 46370.0,
-      "mark": 46382.2,
-      "pnl": 0.72
-    }
-  ],
+  "positions": [],
   "wallet": {
-    "wallet": 1119.28,
-    "available": 847.06
+    "wallet": 1107.09,
+    "available": 1107.09
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.738,
-  "btc_d": 53.756,
-  "eth_d": 10.509,
-  "eth_price": 1495.2,
-  "eth_btc": 0.03221,
-  "usdtd_dir": "rising",
+  "usdt_d": null,
+  "btc_d": null,
+  "eth_d": null,
+  "eth_price": null,
+  "eth_btc": null,
+  "usdtd_dir": null,
   "recent_events": [
-    "2026-12-23 16:12:11,47346.6,RELOAD,1 plans / kept ['신호테스트롱']",
-    "2026-12-23 18:57:56,47157.0,RELOAD,1 plans / kept ['신호테스트롱']",
-    "2026-12-23 19:02:57,47152.0,RELOAD,1 plans / kept ['신호테스트롱']",
-    "2026-12-23 22:59:00,46873.2,RELOAD,1 plans / kept []",
-    "2026-12-23 22:59:01,46873.2,ADOPT,🤝 [신호테스트롱2] 기존 롱 포지션 인수 0.1260 @46908.9 — 봇이 손절(46250)·익절·러너 관리 시작.",
-    "2026-12-23 23:35:19,46244.8,STOP,\"🔴 [신호테스트] 46,250 손절 — 고정 무효선. 이탈 시 전량 정리.\"",
-    "2026-12-24 00:04:18,46743.1,RELOAD,1 plans / kept []",
-    "2026-12-24 00:04:19,46743.1,ADOPT,🤝 [나스닥롱] 기존 롱 포지션 인수 0.1170 @46370.0 — 봇이 손절(46200)·익절·러너 관리 시작."
+    "2026-12-24 00:20:01,46194.1,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:20:04,46194.1,TG_CONNECTED,live",
+    "2026-12-24 00:20:11,46185.7,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:20:13,46171.5,TG_CONNECTED,live",
+    "2026-12-24 00:20:19,46192.3,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:20:21,46192.3,TG_CONNECTED,live",
+    "2026-12-24 00:20:28,46201.0,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:20:29,46201.0,TG_CONNECTED,live"
   ]
 }
