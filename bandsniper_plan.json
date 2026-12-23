@@ -3,18 +3,7 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1262-nasdaqlong-readopt-avg46370",
-  "plans": [
-    {
-      "name": "나스닥롱",
-      "side": "long",
-      "adopt": true,
-      "arm_at": { "price": 1, "dir": "down" },
-      "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
-      "stop": { "price": 46200 },
-      "targets": [
-        { "id": "TP1", "price": 46950, "close_pct": 0.5, "breakeven": true, "msg": "반익 50% @46,950 + 러너 본절(46,370)로 스탑 이동. 러너 0.058 파동보며 수동." }
-      ]
-    }
-  ]
+  "_version": "autopull-v1263-blank-disarm",
+  "plans": [],
+  "alerts": []
 }
