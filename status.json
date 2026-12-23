@@ -1,23 +1,31 @@
 {
-  "time": "2026-12-23 15:11:24",
-  "price": 47109.7,
+  "time": "2026-12-23 15:16:24",
+  "price": 47135.0,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1254-adopt-signaltest-long",
   "plans": [
     "신호테스트롱"
   ],
-  "positions": [],
+  "positions": [
+    {
+      "side": "LONG",
+      "size": 0.125,
+      "entry": 47131.8,
+      "mark": 47136.4,
+      "pnl": 0.57
+    }
+  ],
   "wallet": {
-    "wallet": 1202.97,
-    "available": 1202.97
+    "wallet": 1200.03,
+    "available": 613.83
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.654,
-  "btc_d": 53.862,
-  "eth_d": 10.578,
-  "eth_price": 1520.3,
-  "eth_btc": 0.03228,
+  "usdt_d": 9.652,
+  "btc_d": 53.874,
+  "eth_d": 10.574,
+  "eth_price": 1520.0,
+  "eth_btc": 0.03226,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-22 10:59:11,44962.6,START,0 plans / mode live / seed 200 lev 10",
