@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 00:22:55",
-  "price": 46211.0,
+  "time": "2026-12-24 00:23:26",
+  "price": 46223.0,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1262-nasdaqlong-readopt-avg46370",
@@ -13,20 +13,20 @@
     "available": 1107.09
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.738,
-  "btc_d": 53.756,
-  "eth_d": 10.509,
-  "eth_price": 1486.0,
+  "usdt_d": 9.786,
+  "btc_d": 53.636,
+  "eth_d": 10.496,
+  "eth_price": 1488.0,
   "eth_btc": 0.03219,
   "usdtd_dir": "flat",
   "recent_events": [
-    "2026-12-24 00:21:15,46209.4,START,1 plans / mode live / seed 200 lev 10",
-    "2026-12-24 00:21:16,46209.4,TG_CONNECTED,live",
-    "2026-12-24 00:22:35,46204.0,START,1 plans / mode live / seed 200 lev 10",
-    "2026-12-24 00:22:36,46204.7,TG_CONNECTED,live",
     "2026-12-24 00:22:45,46186.7,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:22:46,46176.0,TG_CONNECTED,live",
     "2026-12-24 00:22:53,46211.0,START,1 plans / mode live / seed 200 lev 10",
-    "2026-12-24 00:22:55,46211.0,TG_CONNECTED,live"
+    "2026-12-24 00:22:55,46211.0,TG_CONNECTED,live",
+    "2026-12-24 00:23:16,46199.6,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:23:17,46199.6,TG_CONNECTED,live",
+    "2026-12-24 00:23:24,46224.9,START,1 plans / mode live / seed 200 lev 10",
+    "2026-12-24 00:23:26,46223.0,TG_CONNECTED,live"
   ]
 }
