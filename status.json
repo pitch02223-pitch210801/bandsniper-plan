@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 00:07:26",
-  "price": 46658.1,
+  "time": "2026-12-24 00:12:27",
+  "price": 46607.7,
   "mode": "live",
   "bot_version": "v1228",
   "plan_version": "autopull-v1262-nasdaqlong-readopt-avg46370",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.117,
       "entry": 46370.0,
-      "mark": 46659.9,
-      "pnl": 33.92
+      "mark": 46609.6,
+      "pnl": 28.03
     }
   ],
   "wallet": {
@@ -24,8 +24,8 @@
   "usdt_d": 9.711,
   "btc_d": 53.823,
   "eth_d": 10.507,
-  "eth_price": 1497.8,
-  "eth_btc": 0.0321,
+  "eth_price": 1497.1,
+  "eth_btc": 0.03215,
   "usdtd_dir": "falling",
   "recent_events": [
     "2026-12-23 16:12:11,47346.6,RELOAD,1 plans / kept ['신호테스트롱']",
