@@ -1,32 +1,38 @@
 {
-  "time": "2026-12-24 00:23:26",
-  "price": 46223.0,
+  "time": "2026-12-24 00:28:27",
+  "price": 46321.8,
   "mode": "live",
   "bot_version": "v1228",
-  "plan_version": "autopull-v1262-nasdaqlong-readopt-avg46370",
-  "plans": [
-    "나스닥롱"
+  "plan_version": "autopull-v1263-blank-disarm",
+  "plans": [],
+  "positions": [
+    {
+      "side": "LONG",
+      "size": 0.118,
+      "entry": 46262.0,
+      "mark": 46339.0,
+      "pnl": 9.09
+    }
   ],
-  "positions": [],
   "wallet": {
-    "wallet": 1107.09,
-    "available": 1107.09
+    "wallet": 1100.09,
+    "available": 556.93
   },
   "cum_pnl_sim": 0.0,
   "usdt_d": 9.786,
   "btc_d": 53.636,
   "eth_d": 10.496,
-  "eth_price": 1488.0,
-  "eth_btc": 0.03219,
+  "eth_price": 1490.4,
+  "eth_btc": 0.0322,
   "usdtd_dir": "flat",
   "recent_events": [
-    "2026-12-24 00:22:45,46186.7,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:22:46,46176.0,TG_CONNECTED,live",
     "2026-12-24 00:22:53,46211.0,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:22:55,46211.0,TG_CONNECTED,live",
     "2026-12-24 00:23:16,46199.6,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:23:17,46199.6,TG_CONNECTED,live",
     "2026-12-24 00:23:24,46224.9,START,1 plans / mode live / seed 200 lev 10",
-    "2026-12-24 00:23:26,46223.0,TG_CONNECTED,live"
+    "2026-12-24 00:23:26,46223.0,TG_CONNECTED,live",
+    "2026-12-24 00:24:23,46286.2,RELOAD,0 plans / kept []"
   ]
 }
