@@ -3,9 +3,24 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_note": "2026-12-22 11:28 거미줄 무장 해제 — 대표님 지시. 이유: BTC가 45,270까지 튄 뒤 44,800 되돌림은 '눌림'이 아니라 바닥(44,413) 깨러 가는 신호 → 거기서 롱 진입은 칼받기. 맥락 바뀌어 무장이 함정매수가 됨. 무포 관망. 다음은 깨끗한 새 셋업(higher-low 확정 or 돌파-리테스트)만.",
-  "_version": "autopull-v1253-flat-observe",
+  "_note": "2026-12-23 외부신호 테스트 #1(리딩방 콜 — 우리 셋업 아님, 스코어카드 제외). 대표님 수동 롱 진입(테스트 1/3시드 ~0.08 BTC, 10x) → 봇 인수(adopt). 신호: 진입 46,450~47,120·TP 47,580(50%)·SL 46,250, X15권고였으나 10x로. Claude 관점은 조정(숏커버)=신호와 반대이나 신호 검증 목적 소액 테스트. 반익반본 적용. 소프트손절이라 수동 바이낸스 SM 46,250 병행 권고.",
+  "_version": "autopull-v1254-adopt-signaltest-long",
   "alerts": [],
-  "plans": [],
+  "plans": [
+    {
+      "name": "신호테스트롱",
+      "side": "long",
+      "adopt": true,
+      "arm_at": { "price": 47120, "dir": "down", "msg": "(adopt라 미사용)" },
+      "ladder": [
+        { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0, "msg": "더미(미체결 — adopt 전용)" }
+      ],
+      "stop": { "price": 46250, "msg": "🔴 [신호테스트] 46,250 손절 — 신호 SL 이탈. 롱 전량 정리." },
+      "targets": [
+        { "id": "TP1", "price": 47580, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 47,580 1차 익절 50% + 손절 본절(평단) 이동. 공짜 포지션." },
+        { "id": "TP2", "price": 48000, "close_pct": 0.5, "breakeven": true, "msg": "🟢 [신호테스트] 48,000 2차 익절 50% + 본절 유지. 러너 반익반본." }
+      ]
+    }
+  ],
   "command": null
 }
