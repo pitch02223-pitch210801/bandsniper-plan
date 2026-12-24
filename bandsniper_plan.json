@@ -3,7 +3,7 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1269-longrunner-BE47260",
+  "_version": "autopull-v1270-alerts",
   "plans": [
     {
       "name": "롱러너",
@@ -15,5 +15,10 @@
       "targets": []
     }
   ],
-  "alerts": []
+  "alerts": [
+    { "price": 49000, "dir": "up", "id": "A49000", "cooldown_sec": 3600, "msg": "📟 49,000 도달 — 전고(49,580) 결정구간 접근. 차트 봐." },
+    { "price": 49580, "dir": "up", "id": "A49580", "cooldown_sec": 3600, "msg": "📟 49,580 전고 터치 — A/B 갈림! 막히면 A숏(실패), 뚫고 버티면 B숏(50k+). '거부냐 돌파냐' 한 줄 줘." },
+    { "price": 50000, "dir": "up", "id": "A50000", "cooldown_sec": 3600, "msg": "📟 50,000 돌파 — B존(오버슈트). 소진·반전신호 보고 'B다' 콜. 손절 51k+ 위." },
+    { "price": 47600, "dir": "down", "id": "D47600", "cooldown_sec": 3600, "msg": "📟 47,600(0.618) 하향 — 눌림 깊어짐=반전 쪽. 러너 BE(47,260) 주의, 반전 숏 볼 자리." }
+  ]
 }
