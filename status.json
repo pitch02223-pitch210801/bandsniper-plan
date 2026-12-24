@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 17:42:49",
-  "price": 48077.6,
+  "time": "2026-12-24 17:47:50",
+  "price": 48018.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1268-yangbang-anchak",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.06,
       "entry": 47261.5,
-      "mark": 48077.6,
-      "pnl": 48.97
+      "mark": 48028.0,
+      "pnl": 45.99
     }
   ],
   "wallet": {
@@ -22,12 +22,12 @@
     "available": 896.5
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.463,
-  "btc_d": 53.978,
-  "eth_d": 10.672,
-  "eth_price": 1566.8,
-  "eth_btc": 0.03258,
-  "usdtd_dir": "falling",
+  "usdt_d": 9.468,
+  "btc_d": 53.921,
+  "eth_d": 10.688,
+  "eth_price": 1566.4,
+  "eth_btc": 0.03261,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-24 15:03:23,47609.9,ADOPT,🤝 [롱러너] 기존 롱 포지션 인수 0.0300 @46262.0 — 봇이 손절(46800)·익절·러너 관리 시작.",
     "2026-12-24 15:57:36,47633.3,START,1 plans / mode live / seed 200 lev 10",
