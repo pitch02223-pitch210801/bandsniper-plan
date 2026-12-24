@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 00:03:28",
-  "price": 49178.6,
+  "time": "2026-12-25 00:08:29",
+  "price": 49402.4,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1272-berun",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.104,
       "entry": 47696.4,
-      "mark": 49176.2,
-      "pnl": 153.89
+      "mark": 49416.6,
+      "pnl": 178.9
     }
   ],
   "wallet": {
@@ -22,11 +22,11 @@
     "available": 666.71
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.359,
-  "btc_d": 54.253,
+  "usdt_d": 9.319,
+  "btc_d": 54.372,
   "eth_d": 10.606,
-  "eth_price": 1576.7,
-  "eth_btc": 0.03212,
+  "eth_price": 1580.2,
+  "eth_btc": 0.03208,
   "usdtd_dir": "falling",
   "recent_events": [
     "2026-12-24 16:06:40,47708.7,ARM,\"🔴 [숏] 무장 — 48,250 거부(터치)+테더rising 시 거미줄 숏.\"",
