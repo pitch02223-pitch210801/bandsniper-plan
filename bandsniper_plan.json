@@ -3,7 +3,17 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1263-blank-disarm",
-  "plans": [],
+  "_version": "autopull-v1265-longrunner-adopt-exit46800",
+  "plans": [
+    {
+      "name": "롱러너",
+      "side": "long",
+      "adopt": true,
+      "arm_at": { "price": 1, "dir": "down" },
+      "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
+      "stop": { "price": 46800, "msg": "🟡 [롱러너] 수렴 하단 46,800 도달 — 분출 실패, 수익 챙기고 청산." },
+      "targets": []
+    }
+  ],
   "alerts": []
 }
