@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 07:19:14",
-  "price": 49019.2,
+  "time": "2026-12-25 07:24:15",
+  "price": 49299.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1272-berun",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49012.0,
-      "pnl": 68.41
+      "mark": 49292.7,
+      "pnl": 83.01
     },
     {
       "side": "SHORT",
       "size": 0.027,
       "entry": 49814.9,
-      "mark": 49012.0,
-      "pnl": 21.68
+      "mark": 49292.7,
+      "pnl": 14.1
     }
   ],
   "wallet": {
@@ -29,12 +29,12 @@
     "available": 871.41
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.405,
-  "btc_d": 54.317,
-  "eth_d": 10.499,
-  "eth_price": 1561.5,
-  "eth_btc": 0.03187,
-  "usdtd_dir": "flat",
+  "usdt_d": 9.369,
+  "btc_d": 54.334,
+  "eth_d": 10.525,
+  "eth_price": 1562.6,
+  "eth_btc": 0.03182,
+  "usdtd_dir": "falling",
   "recent_events": [
     "2026-12-24 23:40:51,48437.7,RELOAD,2 plans / kept ['롱러너']",
     "2026-12-24 23:52:24,49040.1,ALERT,\"A49000 / 📟 49,000 도달 — 전고(49,580) 결정구간 접근. 차트 봐.\"",
