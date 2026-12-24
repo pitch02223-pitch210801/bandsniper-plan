@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 00:43:33",
-  "price": 49293.6,
+  "time": "2026-12-25 00:48:34",
+  "price": 49126.2,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1272-berun",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49303.4,
-      "pnl": 83.56
+      "mark": 49124.5,
+      "pnl": 74.26
     },
     {
       "side": "SHORT",
       "size": 0.027,
       "entry": 49814.9,
-      "mark": 49303.4,
-      "pnl": 13.81
+      "mark": 49124.5,
+      "pnl": 18.64
     }
   ],
   "wallet": {
@@ -29,12 +29,12 @@
     "available": 871.41
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.275,
-  "btc_d": 54.429,
-  "eth_d": 10.625,
-  "eth_price": 1579.3,
+  "usdt_d": 9.309,
+  "btc_d": 54.415,
+  "eth_d": 10.585,
+  "eth_price": 1575.7,
   "eth_btc": 0.03201,
-  "usdtd_dir": "falling",
+  "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-24 17:49:12,48043.9,RELOAD,1 plans / kept ['롱러너']",
     "2026-12-24 19:04:34,48249.9,RELOAD,1 plans / kept ['롱러너']",
