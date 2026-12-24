@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 17:57:50",
-  "price": 48075.3,
+  "time": "2026-12-24 18:02:50",
+  "price": 48062.6,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1269-longrunner-BE47260",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.06,
       "entry": 47261.5,
-      "mark": 48079.5,
-      "pnl": 49.08
+      "mark": 48062.7,
+      "pnl": 48.07
     }
   ],
   "wallet": {
@@ -21,11 +21,11 @@
     "available": 896.5
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.468,
-  "btc_d": 53.921,
-  "eth_d": 10.688,
-  "eth_price": 1566.5,
-  "eth_btc": 0.03262,
+  "usdt_d": 9.477,
+  "btc_d": 53.928,
+  "eth_d": 10.689,
+  "eth_price": 1566.6,
+  "eth_btc": 0.03259,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-24 15:57:36,47633.3,START,1 plans / mode live / seed 200 lev 10",
