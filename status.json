@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 05:49:02",
-  "price": 48336.9,
+  "time": "2026-12-25 05:54:03",
+  "price": 48404.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1272-berun",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 48336.8,
-      "pnl": 33.3
+      "mark": 48410.0,
+      "pnl": 37.11
     },
     {
       "side": "SHORT",
       "size": 0.027,
       "entry": 49814.9,
-      "mark": 48336.8,
-      "pnl": 39.91
+      "mark": 48410.0,
+      "pnl": 37.93
     }
   ],
   "wallet": {
