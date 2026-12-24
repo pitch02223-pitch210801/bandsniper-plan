@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 16:52:43",
-  "price": 47802.5,
+  "time": "2026-12-24 16:57:44",
+  "price": 47803.0,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1267-yangbang-qty0.03",
@@ -14,8 +14,8 @@
       "side": "LONG",
       "size": 0.03,
       "entry": 46262.0,
-      "mark": 47802.5,
-      "pnl": 46.22
+      "mark": 47808.3,
+      "pnl": 46.39
     }
   ],
   "wallet": {
