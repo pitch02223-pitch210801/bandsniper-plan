@@ -1,19 +1,21 @@
 {
-  "time": "2026-12-24 16:02:39",
-  "price": 47673.4,
+  "time": "2026-12-24 16:07:38",
+  "price": 47724.7,
   "mode": "live",
   "bot_version": "v1266",
-  "plan_version": "autopull-v1265-longrunner-adopt-exit46800",
+  "plan_version": "autopull-v1267-yangbang-qty0.03",
   "plans": [
-    "롱러너"
+    "롱러너",
+    "롱불태우기",
+    "숏"
   ],
   "positions": [
     {
       "side": "LONG",
       "size": 0.03,
       "entry": 46262.0,
-      "mark": 47678.7,
-      "pnl": 42.5
+      "mark": 47726.5,
+      "pnl": 43.93
     }
   ],
   "wallet": {
@@ -21,20 +23,20 @@
     "available": 1041.28
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.557,
-  "btc_d": 53.888,
-  "eth_d": 10.599,
-  "eth_price": 1539.5,
-  "eth_btc": 0.03235,
+  "usdt_d": 9.545,
+  "btc_d": 53.911,
+  "eth_d": 10.596,
+  "eth_price": 1540.3,
+  "eth_btc": 0.03233,
   "usdtd_dir": "flat",
   "recent_events": [
-    "2026-12-24 00:23:26,46223.0,TG_CONNECTED,live",
-    "2026-12-24 00:24:23,46286.2,RELOAD,0 plans / kept []",
-    "2026-12-24 00:29:25,46335.6,START,0 plans / mode live / seed 200 lev 10",
     "2026-12-24 00:29:26,46320.7,TG_CONNECTED,live",
     "2026-12-24 15:03:21,47609.9,RELOAD,1 plans / kept []",
     "2026-12-24 15:03:23,47609.9,ADOPT,🤝 [롱러너] 기존 롱 포지션 인수 0.0300 @46262.0 — 봇이 손절(46800)·익절·러너 관리 시작.",
     "2026-12-24 15:57:36,47633.3,START,1 plans / mode live / seed 200 lev 10",
-    "2026-12-24 15:57:37,47633.3,TG_CONNECTED,live"
+    "2026-12-24 15:57:37,47633.3,TG_CONNECTED,live",
+    "2026-12-24 16:03:45,47708.7,RELOAD,3 plans / kept ['롱러너']",
+    "2026-12-24 16:06:39,47708.7,ARM,\"🟢 [롱불태우기] 무장 — 48,250 돌파+테더falling 시 0.03 추가(합산 본절 47,256).\"",
+    "2026-12-24 16:06:40,47708.7,ARM,\"🔴 [숏] 무장 — 48,250 거부(터치)+테더rising 시 거미줄 숏.\""
   ]
 }
