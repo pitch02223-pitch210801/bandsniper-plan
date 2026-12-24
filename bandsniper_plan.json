@@ -3,7 +3,7 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1268-yangbang-anchak",
+  "_version": "autopull-v1269-longrunner-BE47260",
   "plans": [
     {
       "name": "롱러너",
@@ -11,16 +11,8 @@
       "adopt": true,
       "arm_at": { "price": 1, "dir": "down" },
       "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
-      "stop": { "price": 46800, "msg": "🟡 [롱러너] 수렴 하단 46,800 — 수익 챙기고 청산." },
+      "stop": { "price": 47260, "msg": "🟡 [롱러너] 본절 47,260(불태운 평단) — 무손실 청산. 현 live 전량(0.06)." },
       "targets": []
-    },
-    {
-      "name": "롱불태우기",
-      "side": "long",
-      "arm_at": { "price": 47700, "dir": "up", "msg": "🟢 [롱불태우기] 무장 — 48,250 돌파+테더falling 시 0.03 추가(합산 본절 47,256)." },
-      "ladder": [ { "id": "ADD", "price": 48250, "mode": "break", "buffer": 30, "hold_sec": 180, "qty": 0.03, "usdtd_gate": "falling", "msg": "🔥 [롱불태우기] 48,280 위 3분 안착+테더falling → 0.03 추가. 합산 0.06, 본절 47,256." } ],
-      "stop": { "price": 47256, "msg": "🟡 [롱불태우기] 본절 47,256 — 무손실 청산." },
-      "targets": [ { "id": "TP1", "price": 49015, "close_pct": 0.33, "msg": "🟢 [롱불태우기] 1차 반익 1/3 @49,015. 러너 유지(본절 지킴)." } ]
     }
   ],
   "alerts": []
