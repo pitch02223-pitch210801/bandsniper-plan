@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 23:08:24",
-  "price": 48434.4,
+  "time": "2026-12-24 23:13:24",
+  "price": 48523.3,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1271-shortweb",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.06,
       "entry": 47261.5,
-      "mark": 48438.4,
-      "pnl": 70.61
+      "mark": 48527.5,
+      "pnl": 75.96
     }
   ],
   "wallet": {
@@ -25,9 +25,9 @@
   "usdt_d": 9.421,
   "btc_d": 54.163,
   "eth_d": 10.617,
-  "eth_price": 1563.0,
-  "eth_btc": 0.03225,
-  "usdtd_dir": "rising",
+  "eth_price": 1564.6,
+  "eth_btc": 0.03227,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-24 16:03:45,47708.7,RELOAD,3 plans / kept ['롱러너']",
     "2026-12-24 16:06:39,47708.7,ARM,\"🟢 [롱불태우기] 무장 — 48,250 돌파+테더falling 시 0.03 추가(합산 본절 47,256).\"",
