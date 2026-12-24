@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 23:43:26",
-  "price": 48506.9,
+  "time": "2026-12-24 23:48:26",
+  "price": 48675.5,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1272-berun",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.104,
       "entry": 47696.4,
-      "mark": 48493.5,
-      "pnl": 82.9
+      "mark": 48683.8,
+      "pnl": 102.69
     }
   ],
   "wallet": {
@@ -22,12 +22,12 @@
     "available": 666.71
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.458,
-  "btc_d": 54.058,
-  "eth_d": 10.644,
-  "eth_price": 1563.2,
-  "eth_btc": 0.0323,
-  "usdtd_dir": "rising",
+  "usdt_d": 9.425,
+  "btc_d": 54.143,
+  "eth_d": 10.623,
+  "eth_price": 1567.5,
+  "eth_btc": 0.03227,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-24 16:06:39,47708.7,ARM,\"🟢 [롱불태우기] 무장 — 48,250 돌파+테더falling 시 0.03 추가(합산 본절 47,256).\"",
     "2026-12-24 16:06:40,47708.7,ARM,\"🔴 [숏] 무장 — 48,250 거부(터치)+테더rising 시 거미줄 숏.\"",
