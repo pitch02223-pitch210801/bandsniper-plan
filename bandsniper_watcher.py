@@ -11,7 +11,7 @@ v1206 유지: 구간 거미줄 독립칸, 가격알림, secrets.json, 상태보�
 import json, os, time, csv, datetime, collections, base64, threading, re
 import requests
 
-BOT_VERSION = "v1264"   # ← 코드 auto-pull 버전 비교 마커. v1264: 텔레그램 중복억제(숫자뺀 모양 같은 메시지 180초 내 재발사 금지, 파일기반→재시작·중복실행 도배 차단). v1228: USDT.D 진입게이트(rung/plan에 usdtd_gate: falling=롱/rising=숏 → 봇이 심판 자동확인). status에 usdtd_dir 추가. v1227: 리로드 alerts 갱신버그 수정. v1226: ETH지표.
+BOT_VERSION = "v1266"   # ← 코드 auto-pull 버전 비교 마커. v1266: 룬그 'qty' 고정수량 진입(지정 시 풀시드 무시, 정확히 그 수량). v1264: 텔레그램 중복억제(숫자뺀 모양 같은 메시지 180초 내 재발사 금지, 파일기반→재시작·중복실행 도배 차단). v1228: USDT.D 진입게이트(rung/plan에 usdtd_gate: falling=롱/rising=숏 → 봇이 심판 자동확인). status에 usdtd_dir 추가. v1227: 리로드 alerts 갱신버그 수정. v1226: ETH지표.
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "bandsniper_plan.json")
 SECRETS = os.path.join(HERE, "secrets.json")
@@ -384,9 +384,12 @@ def main():
     def fire(name, label, msg, px, extra=""):
         tg(cfg, f"{msg}{extra}"); logrow(LOG, ["time","price","event","detail"], now(), px, label, f"{msg}{extra}"); print(now(), label, msg)
 
-    def sim_enter(stt, plan, price, size_mult=None):
+    def sim_enter(stt, plan, price, size_mult=None, fixed_qty=None):
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
-        notional = plan_total_notional(plan) * size_mult; qty = notional / price
+        if fixed_qty is not None:   # v1266: 룬그 qty 지정 시 그 수량 고정(풀시드 무시)
+            qty = float(fixed_qty); notional = qty * price
+        else:
+            notional = plan_total_notional(plan) * size_mult; qty = notional / price
         margin = notional / lev
         stt["sim_qty"] += qty; stt["sim_cost"] += price * qty; stt["sim_open"] = True
         stt["orig_qty"] += qty
@@ -430,12 +433,15 @@ def main():
         ps = _ps_of(plan)
         return [p for p in bx.positions() if (not bx.hedge()) or p.get("positionSide") == ps]
 
-    def live_enter(stt, plan, price, size_mult=None):
+    def live_enter(stt, plan, price, size_mult=None, fixed_qty=None):
         if not bx: return
         if size_mult is None: size_mult = 1.0 / max(1, len(plan["ladder"]))
         ps = _ps_of(plan)
         side = "SELL" if plan["side"] == "short" else "BUY"
-        notional = plan_total_notional(plan) * size_mult; qty = notional / price
+        if fixed_qty is not None:   # v1266: 룬그 qty 지정 시 그 수량 고정(풀시드 무시)
+            qty = float(fixed_qty); notional = qty * price
+        else:
+            notional = plan_total_notional(plan) * size_mult; qty = notional / price
         margin = notional / lev
         try:
             bx.place_limit(side, qty, price, position_side=ps)
@@ -743,9 +749,9 @@ def main():
                             total_w = sum(r.get("size", 1.0) for r in ladder) or 1.0
                             smult = rung.get("size", 1.0) / total_w
                             if exec_mode == "sim" and sim_cfg.get("enabled", True) and sim_trades < max_trades:
-                                sim_enter(stt, plan, fill_px, smult)
+                                sim_enter(stt, plan, fill_px, smult, fixed_qty=rung.get("qty"))
                             elif exec_mode == "live":
-                                live_enter(stt, plan, fill_px, smult)
+                                live_enter(stt, plan, fill_px, smult, fixed_qty=rung.get("qty"))
                             stt["rungs_fired"].append(ri); stt["idx"] += 1
 
                 # ---- 진입 1회 이상이면 손절/익절 관리(블렌디드 포지션) ----
