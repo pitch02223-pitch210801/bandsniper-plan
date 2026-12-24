@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 16:57:44",
-  "price": 47803.0,
+  "time": "2026-12-24 17:02:45",
+  "price": 47893.0,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1267-yangbang-qty0.03",
@@ -14,20 +14,20 @@
       "side": "LONG",
       "size": 0.03,
       "entry": 46262.0,
-      "mark": 47808.3,
-      "pnl": 46.39
+      "mark": 47895.5,
+      "pnl": 49.01
     }
   ],
   "wallet": {
-    "wallet": 1179.1,
+    "wallet": 1178.96,
     "available": 1041.28
   },
   "cum_pnl_sim": 0.0,
   "usdt_d": 9.518,
-  "btc_d": 53.903,
-  "eth_d": 10.639,
-  "eth_price": 1550.2,
-  "eth_btc": 0.03245,
+  "btc_d": 53.917,
+  "eth_d": 10.635,
+  "eth_price": 1552.7,
+  "eth_btc": 0.03249,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-24 00:29:26,46320.7,TG_CONNECTED,live",
