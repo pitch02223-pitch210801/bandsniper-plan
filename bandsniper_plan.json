@@ -3,7 +3,7 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1271-shortweb",
+  "_version": "autopull-v1272-berun",
   "plans": [
     {
       "name": "롱러너",
@@ -11,7 +11,7 @@
       "adopt": true,
       "arm_at": { "price": 1, "dir": "down" },
       "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
-      "stop": { "price": 47260, "msg": "🟡 [롱러너] 본절 47,260(불태운 평단) — 무손실 청산. 현 live 전량(0.06)." },
+      "stop": { "price": 47700, "msg": "🟡 [롱러너] 본절 47,700(추가 후 평단 47,696) — 무손실 청산. 현 live 전량(0.104). 거래소 SL 거부 대비 봇 백스탑." },
       "targets": []
     },
     {
