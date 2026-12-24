@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-24 11:05:31",
-  "price": 47196.0,
+  "time": "2026-12-24 11:10:31",
+  "price": 47211.6,
   "mode": "live",
   "bot_version": "v1264",
   "plan_version": "autopull-v1263-blank-disarm",
@@ -10,8 +10,8 @@
       "side": "LONG",
       "size": 0.059,
       "entry": 46262.0,
-      "mark": 47199.5,
-      "pnl": 55.31
+      "mark": 47209.2,
+      "pnl": 55.88
     }
   ],
   "wallet": {
@@ -19,11 +19,11 @@
     "available": 875.17
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.626,
-  "btc_d": 53.737,
-  "eth_d": 10.607,
-  "eth_price": 1532.9,
-  "eth_btc": 0.0325,
+  "usdt_d": 9.619,
+  "btc_d": 53.757,
+  "eth_d": 10.616,
+  "eth_price": 1533.0,
+  "eth_btc": 0.03251,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-24 00:22:55,46211.0,TG_CONNECTED,live",
