@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 08:54:25",
-  "price": 49274.5,
+  "time": "2026-12-25 08:59:27",
+  "price": 49222.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1273-be-topshort",
@@ -14,15 +14,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49274.6,
-      "pnl": 82.06
+      "mark": 49226.6,
+      "pnl": 79.57
     },
     {
       "side": "SHORT",
       "size": 0.027,
       "entry": 49814.9,
-      "mark": 49274.6,
-      "pnl": 14.59
+      "mark": 49226.6,
+      "pnl": 15.88
     }
   ],
   "wallet": {
@@ -33,7 +33,7 @@
   "usdt_d": 9.322,
   "btc_d": 54.421,
   "eth_d": 10.488,
-  "eth_price": 1563.4,
+  "eth_price": 1562.4,
   "eth_btc": 0.03171,
   "usdtd_dir": "flat",
   "recent_events": [
