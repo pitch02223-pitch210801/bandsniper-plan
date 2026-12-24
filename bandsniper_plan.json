@@ -3,7 +3,7 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1270-alerts",
+  "_version": "autopull-v1271-shortweb",
   "plans": [
     {
       "name": "롱러너",
@@ -13,12 +13,25 @@
       "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
       "stop": { "price": 47260, "msg": "🟡 [롱러너] 본절 47,260(불태운 평단) — 무손실 청산. 현 live 전량(0.06)." },
       "targets": []
+    },
+    {
+      "name": "숏거미줄",
+      "side": "short",
+      "arm_at": { "price": 49580, "dir": "up", "msg": "🕸️ [숏거미줄] 49,580 상향 돌파 — 숏 사다리 무장. 49,800부터 터치 체결 시작. 손절 51,300." },
+      "ladder": [
+        { "id": "S1", "price": 49800, "mode": "touch", "qty": 0.0275, "size": 1.0, "msg": "🔻[숏거미줄 1/4] 49,800 터치 숏 0.0275" },
+        { "id": "S2", "price": 50200, "mode": "touch", "qty": 0.0275, "size": 1.0, "msg": "🔻[숏거미줄 2/4] 50,200 터치 숏 0.0275" },
+        { "id": "S3", "price": 50600, "mode": "touch", "qty": 0.0275, "size": 1.0, "msg": "🔻[숏거미줄 3/4] 50,600 터치 숏 0.0275" },
+        { "id": "S4", "price": 51000, "mode": "touch", "qty": 0.0275, "size": 1.0, "msg": "🔻[숏거미줄 4/4] 51,000 터치 숏 0.0275 (만충 0.11)" }
+      ],
+      "stop": { "price": 51300, "msg": "🔴 [숏거미줄] 51,300 손절 — a파 고점(51,104) 위 돌파·안착 = 삼각/반전 무효. 숏 전량 정리(최대 손실 ~$99)." },
+      "targets": []
     }
   ],
   "alerts": [
     { "price": 49000, "dir": "up", "id": "A49000", "cooldown_sec": 3600, "msg": "📟 49,000 도달 — 전고(49,580) 결정구간 접근. 차트 봐." },
-    { "price": 49580, "dir": "up", "id": "A49580", "cooldown_sec": 3600, "msg": "📟 49,580 전고 터치 — A/B 갈림! 막히면 A숏(실패), 뚫고 버티면 B숏(50k+). '거부냐 돌파냐' 한 줄 줘." },
-    { "price": 50000, "dir": "up", "id": "A50000", "cooldown_sec": 3600, "msg": "📟 50,000 돌파 — B존(오버슈트). 소진·반전신호 보고 'B다' 콜. 손절 51k+ 위." },
-    { "price": 47600, "dir": "down", "id": "D47600", "cooldown_sec": 3600, "msg": "📟 47,600(0.618) 하향 — 눌림 깊어짐=반전 쪽. 러너 BE(47,260) 주의, 반전 숏 볼 자리." }
+    { "price": 49580, "dir": "up", "id": "A49580", "cooldown_sec": 3600, "msg": "📟 49,580 전고 터치 — A/B 갈림! 숏거미줄 무장됨. 막히면 A(실패), 뚫고 버티면 B(50k+)." },
+    { "price": 50000, "dir": "up", "id": "A50000", "cooldown_sec": 3600, "msg": "📟 50,000 돌파 — B존(오버슈트). 숏거미줄 2/4 체결 구간. 소진·반전 보며." },
+    { "price": 47600, "dir": "down", "id": "D47600", "cooldown_sec": 3600, "msg": "📟 47,600(0.618) 하향 — 눌림 깊어짐=반전 쪽. 러너 BE(47,260) 주의." }
   ]
 }
