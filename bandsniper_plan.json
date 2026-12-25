@@ -3,12 +3,30 @@
   "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
   "execution_mode": "sim",
   "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
-  "_version": "autopull-v1274-flat-manual",
-  "plans": [],
+  "_version": "autopull-v1275-short-stop",
+  "plans": [
+    {
+      "name": "롱러너",
+      "side": "long",
+      "adopt": true,
+      "arm_at": { "price": 1, "dir": "down" },
+      "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
+      "stop": { "price": 47700, "msg": "🟡 [롱러너] 본절 47,700(평단 47,696) — 무손실 청산. 현 live 0.052. 거래소 SL 거부 대비 봇 백스탑." },
+      "targets": []
+    },
+    {
+      "name": "숏관리",
+      "side": "short",
+      "adopt": true,
+      "arm_at": { "price": 1, "dir": "down" },
+      "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
+      "stop": { "price": 50150, "msg": "🔴 [숏관리] 50,150 손절 — 전고 49,949 무효선 위(50k 라운드+throw-over 여유). 여기 뚫고 안착=5완성 카운트 틀림(3파였음) → 숏 전량 정리. 현 live 숏 0.071@49,560." },
+      "targets": []
+    }
+  ],
   "alerts": [
-    { "price": 49949, "dir": "up", "id": "A49949", "cooldown_sec": 3600, "msg": "📟 49,949 전고 재시도 — 폭+윗꼬리면 엔딩 반전, 야금 돌파+안착이면 연속. 세부 보고 수동." },
-    { "price": 50200, "dir": "up", "id": "A50200", "cooldown_sec": 3600, "msg": "📟 50,200 — C 공급박스 진입. 신고점 다이버전스 체크(수동 숏자리)." },
-    { "price": 48000, "dir": "down", "id": "D48000", "cooldown_sec": 3600, "msg": "📟 48,000(0.5) 하향 — Count B(신고점 없이 반전) 쪽. 롱 BE 주의, 반등 숏 볼 자리." },
-    { "price": 47700, "dir": "down", "id": "D47700", "cooldown_sec": 3600, "msg": "📟 47,700 롱 BE 접근 — 거래소 SL 확인." }
+    { "price": 48900, "dir": "down", "id": "D48900", "cooldown_sec": 3600, "msg": "📟 48,900(5파 4파저점) 하향 — 5 완성 확정·반전 시작. 숏 작동, 손절 아래로 트레일 고려." },
+    { "price": 48000, "dir": "down", "id": "D48000", "cooldown_sec": 3600, "msg": "📟 48,000(0.5) 하향 — 하락 진행. 롱 BE(47,700) 주의." },
+    { "price": 49949, "dir": "up", "id": "A49949", "cooldown_sec": 3600, "msg": "📟 49,949 전고 재터치 — 신고점 뚫고 안착이면 '3파였음'=숏 위험(손절 50,150 근접). 다이버전스 체크." }
   ]
 }
