@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 08:32:06",
-  "price": 49846.0,
+  "time": "2026-12-26 08:37:06",
+  "price": 49852.3,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49846.0,
-      "pnl": 111.78
+      "mark": 49855.9,
+      "pnl": 112.29
     },
     {
       "side": "SHORT",
       "size": 0.096,
       "entry": 50049.2,
-      "mark": 49846.0,
-      "pnl": 19.51
+      "mark": 49855.9,
+      "pnl": 18.56
     }
   ],
   "wallet": {
@@ -29,11 +29,11 @@
     "available": 504.9
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.22,
-  "btc_d": 54.534,
-  "eth_d": 10.566,
-  "eth_price": 1587.7,
-  "eth_btc": 0.03185,
+  "usdt_d": 9.23,
+  "btc_d": 54.528,
+  "eth_d": 10.561,
+  "eth_price": 1587.9,
+  "eth_btc": 0.03182,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 16:51:09,50054.5,ALERT,\"A49949 / 📟 49,949 전고 재터치 — 신고점 뚫고 안착이면 '3파였음'=숏 위험(손절 50,150 근접). 다이버전스 체크.\"",
