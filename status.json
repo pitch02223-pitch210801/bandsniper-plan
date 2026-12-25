@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 10:14:34",
-  "price": 49470.8,
+  "time": "2026-12-25 10:19:35",
+  "price": 49388.0,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1274-flat-manual",
@@ -10,15 +10,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49488.0,
-      "pnl": 93.16
+      "mark": 49392.1,
+      "pnl": 88.18
     },
     {
       "side": "SHORT",
       "size": 0.027,
       "entry": 49814.9,
-      "mark": 49488.0,
-      "pnl": 8.83
+      "mark": 49392.1,
+      "pnl": 11.42
     }
   ],
   "wallet": {
@@ -29,8 +29,8 @@
   "usdt_d": 9.315,
   "btc_d": 54.455,
   "eth_d": 10.482,
-  "eth_price": 1565.3,
-  "eth_btc": 0.03166,
+  "eth_price": 1564.7,
+  "eth_btc": 0.03164,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 00:10:22,49729.7,ARM,\"🕸️ [숏거미줄] 49,580 상향 돌파 — 숏 사다리 무장. 49,800부터 터치 체결 시작. 손절 51,300.\"",
