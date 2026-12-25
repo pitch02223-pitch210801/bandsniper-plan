@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 23:51:07",
-  "price": 49441.9,
+  "time": "2026-12-25 23:56:08",
+  "price": 49542.3,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49441.9,
-      "pnl": 90.76
+      "mark": 49543.7,
+      "pnl": 96.06
     },
     {
       "side": "SHORT",
       "size": 0.001,
       "entry": 49560.9,
-      "mark": 49441.9,
-      "pnl": 0.12
+      "mark": 49543.7,
+      "pnl": 0.02
     }
   ],
   "wallet": {
@@ -29,12 +29,12 @@
     "available": 960.69
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.284,
-  "btc_d": 54.438,
-  "eth_d": 10.566,
-  "eth_price": 1577.5,
-  "eth_btc": 0.03192,
-  "usdtd_dir": "rising",
+  "usdt_d": 9.294,
+  "btc_d": 54.441,
+  "eth_d": 10.563,
+  "eth_price": 1580.2,
+  "eth_btc": 0.03191,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 10:53:52,49528.3,RELOAD,2 plans / kept []",
     "2026-12-25 10:53:53,49528.3,ADOPT,🤝 [롱러너] 기존 롱 포지션 인수 0.0520 @47696.4 — 봇이 손절(47700)·익절·러너 관리 시작.",
