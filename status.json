@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 07:16:59",
-  "price": 50162.3,
+  "time": "2026-12-26 07:22:00",
+  "price": 50059.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 50165.3,
-      "pnl": 128.38
+      "mark": 50065.0,
+      "pnl": 123.17
     },
     {
       "side": "SHORT",
       "size": 0.192,
       "entry": 50049.2,
-      "mark": 50165.3,
-      "pnl": -22.28
+      "mark": 50065.0,
+      "pnl": -3.03
     }
   ],
   "wallet": {
@@ -32,8 +32,8 @@
   "usdt_d": 9.189,
   "btc_d": 54.59,
   "eth_d": 10.59,
-  "eth_price": 1600.1,
-  "eth_btc": 0.03194,
+  "eth_price": 1599.6,
+  "eth_btc": 0.0319,
   "usdtd_dir": "falling",
   "recent_events": [
     "2026-12-25 10:53:54,49528.3,ADOPT,🤝 [숏관리] 기존 숏 포지션 인수 0.0710 @49560.9 — 봇이 손절(50150)·익절·러너 관리 시작.",
