@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 17:05:21",
-  "price": 49894.9,
+  "time": "2026-12-25 17:10:22",
+  "price": 49860.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1275-short-stop",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49901.9,
-      "pnl": 114.69
+      "mark": 49870.3,
+      "pnl": 113.04
     },
     {
       "side": "SHORT",
       "size": 0.001,
       "entry": 49560.9,
-      "mark": 49901.9,
-      "pnl": -0.34
+      "mark": 49870.3,
+      "pnl": -0.31
     }
   ],
   "wallet": {
@@ -32,9 +32,9 @@
   "usdt_d": 9.22,
   "btc_d": 54.636,
   "eth_d": 10.498,
-  "eth_price": 1578.4,
-  "eth_btc": 0.03164,
-  "usdtd_dir": "falling",
+  "eth_price": 1579.4,
+  "eth_btc": 0.03163,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 07:16:17,49034.7,ALERT,\"A49000 / 📟 49,000 도달 — 전고(49,580) 결정구간 접근. 차트 봐.\"",
     "2026-12-25 07:43:00,48964.7,RELOAD,\"3 plans / kept ['롱러너', '숏거미줄']\"",
