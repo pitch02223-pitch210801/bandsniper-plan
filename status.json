@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 17:45:26",
-  "price": 49851.5,
+  "time": "2026-12-25 17:50:27",
+  "price": 49974.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1275-short-stop",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49862.5,
-      "pnl": 112.64
+      "mark": 49972.2,
+      "pnl": 118.34
     },
     {
       "side": "SHORT",
       "size": 0.001,
       "entry": 49560.9,
-      "mark": 49862.5,
-      "pnl": -0.3
+      "mark": 49972.2,
+      "pnl": -0.41
     }
   ],
   "wallet": {
@@ -32,8 +32,8 @@
   "usdt_d": 9.239,
   "btc_d": 54.533,
   "eth_d": 10.54,
-  "eth_price": 1587.8,
-  "eth_btc": 0.03184,
+  "eth_price": 1588.7,
+  "eth_btc": 0.03181,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 07:16:17,49034.7,ALERT,\"A49000 / 📟 49,000 도달 — 전고(49,580) 결정구간 접근. 차트 봐.\"",
