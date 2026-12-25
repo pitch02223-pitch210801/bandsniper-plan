@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 18:05:27",
-  "price": 49943.2,
+  "time": "2026-12-25 18:10:28",
+  "price": 49955.3,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1275-short-stop",
@@ -13,14 +13,14 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49950.0,
-      "pnl": 117.19
+      "mark": 49955.3,
+      "pnl": 117.46
     },
     {
       "side": "SHORT",
       "size": 0.001,
       "entry": 49560.9,
-      "mark": 49950.0,
+      "mark": 49955.3,
       "pnl": -0.39
     }
   ],
@@ -32,9 +32,9 @@
   "usdt_d": 9.204,
   "btc_d": 54.601,
   "eth_d": 10.563,
-  "eth_price": 1593.0,
+  "eth_price": 1592.3,
   "eth_btc": 0.03186,
-  "usdtd_dir": "falling",
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 07:43:00,48964.7,RELOAD,\"3 plans / kept ['롱러너', '숏거미줄']\"",
     "2026-12-25 09:03:21,49136.5,RELOAD,0 plans / kept []",
