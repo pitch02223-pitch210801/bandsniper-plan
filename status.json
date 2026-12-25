@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-25 10:54:40",
-  "price": 49492.2,
+  "time": "2026-12-25 10:59:41",
+  "price": 49541.6,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1275-short-stop",
@@ -13,15 +13,15 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49486.8,
-      "pnl": 93.1
+      "mark": 49544.6,
+      "pnl": 96.11
     },
     {
       "side": "SHORT",
       "size": 0.071,
       "entry": 49560.9,
-      "mark": 49486.8,
-      "pnl": 5.27
+      "mark": 49544.6,
+      "pnl": 1.16
     }
   ],
   "wallet": {
@@ -32,8 +32,8 @@
   "usdt_d": 9.299,
   "btc_d": 54.488,
   "eth_d": 10.483,
-  "eth_price": 1568.3,
-  "eth_btc": 0.03165,
+  "eth_price": 1569.0,
+  "eth_btc": 0.03169,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-25 01:11:28,49584.8,ALERT,\"A49580 / 📟 49,580 전고 터치 — A/B 갈림! 숏거미줄 무장됨. 막히면 A(실패), 뚫고 버티면 B(50k+).\"",
