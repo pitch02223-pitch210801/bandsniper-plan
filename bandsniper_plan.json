@@ -1,39 +1,70 @@
 {
   "poll_seconds": 1,
-  "velocity_guard": { "window_sec": 180, "max_pct": 1.0 },
+  "velocity_guard": {
+    "window_sec": 180,
+    "max_pct": 1.0
+  },
   "execution_mode": "sim",
-  "simulation": { "enabled": true, "seed_usdt": 1000, "leverage": 10, "max_trades": 8 },
+  "simulation": {
+    "enabled": true,
+    "seed_usdt": 1000,
+    "leverage": 10,
+    "max_trades": 8
+  },
   "_version": "autopull-v1278-retrace-short",
   "plans": [
     {
       "name": "롱러너",
       "side": "long",
       "adopt": true,
-      "arm_at": { "price": 1, "dir": "down" },
-      "ladder": [ { "id": "DUMMY", "price": 1, "mode": "touch", "size": 1.0 } ],
-      "stop": { "price": 49000, "msg": "🟡 [롱러너] 손절 49,000 — 수익 잠금(평단 47,696, 최소 +$68). 드랍이면 이익 확정 청산." },
-      "targets": [
-        { "id": "LTP", "price": 50400, "close_pct": 1.0, "msg": "🟢 [롱러너] 50,400 익절 — 되돌림 상단서 롱 전량 익절(~+$140) → 마진 풀려 숏 풀시드, 순숏 플립." }
-      ]
-    },
-    {
-      "name": "숏되돌림",
-      "side": "short",
-      "arm_at": { "price": 49900, "dir": "up", "msg": "🕸️ [숏되돌림] 49,900 상향 — 반등 되돌림 숏 무장. 50,100(0.5)·50,400(0.786) 거부 시 풀시드 숏. 손절 50,750." },
+      "arm_at": {
+        "price": 1,
+        "dir": "down"
+      },
       "ladder": [
-        { "id": "R1", "price": 50100, "mode": "reject", "qty": 0.11, "buffer": 50, "hold_sec": 90, "size": 1.0, "msg": "🔻[숏되돌림 1/2] 50,100 거부 확인 숏 0.11 (0.5 되돌림)" },
-        { "id": "R2", "price": 50400, "mode": "reject", "qty": 0.11, "buffer": 50, "hold_sec": 90, "size": 1.0, "msg": "🔻[숏되돌림 2/2] 50,400 거부 확인 숏 0.11 (0.786 되돌림)" }
+        {
+          "id": "DUMMY",
+          "price": 1,
+          "mode": "touch",
+          "size": 1.0
+        }
       ],
-      "stop": { "price": 50750, "msg": "🔴 [숏되돌림] 50,750 손절 — C탑 50,670 재돌파 = higher high = 되돌림 아님(눌림롱이었음). 숏 전량 바일(풀시드 ~9%)." },
+      "stop": {
+        "price": 49000,
+        "msg": "🟡 [롱러너] 손절 49,000 — 수익 잠금(평단 47,696, 최소 +$68). 드랍이면 이익 확정 청산."
+      },
       "targets": [
-        { "id": "RTP1", "price": 49000, "close_pct": 0.33, "breakeven": true, "msg": "🟢 [숏되돌림] 49,000 1차 익절 1/3 → 손절 본절 이동(공짜). 러너 48k/47k/46k." },
-        { "id": "RTP2", "price": 47000, "close_pct": 1.0, "msg": "🟢 [숏되돌림] 47,000 러너 익절 — 전량 정리(measured move)." }
+        {
+          "id": "LTP",
+          "price": 50400,
+          "close_pct": 1.0,
+          "msg": "🟢 [롱러너] 50,400 익절 — 되돌림 상단서 롱 전량 익절(~+$140) → 마진 풀려 숏 풀시드, 순숏 플립."
+        }
       ]
     }
   ],
   "alerts": [
-    { "price": 50100, "dir": "up", "id": "A50100", "cooldown_sec": 3600, "msg": "📟 50,100(0.5 되돌림) 도달 — 거부=숏 체결. 테더·거부캔들 확인." },
-    { "price": 50670, "dir": "up", "id": "A50670", "cooldown_sec": 3600, "msg": "📟 50,670(C탑) 재돌파 — 되돌림 무효=눌림롱이었음. 숏 손절 50,750 근접, 롱 관점." },
-    { "price": 49000, "dir": "down", "id": "D49000", "cooldown_sec": 3600, "msg": "📟 49,000 하향 — 롱 손절선 + 숏 1차 익절 접근(드랍 진행)." }
-  ]
+    {
+      "price": 50100,
+      "dir": "up",
+      "id": "A50100",
+      "cooldown_sec": 3600,
+      "msg": "📟 50,100(0.5 되돌림) 도달 — 거부=숏 체결. 테더·거부캔들 확인."
+    },
+    {
+      "price": 50670,
+      "dir": "up",
+      "id": "A50670",
+      "cooldown_sec": 3600,
+      "msg": "📟 50,670(C탑) 재돌파 — 되돌림 무효=눌림롱이었음. 숏 손절 50,750 근접, 롱 관점."
+    },
+    {
+      "price": 49000,
+      "dir": "down",
+      "id": "D49000",
+      "cooldown_sec": 3600,
+      "msg": "📟 49,000 하향 — 롱 손절선 + 숏 1차 익절 접근(드랍 진행)."
+    }
+  ],
+  "version": "v1280-long-only"
 }
