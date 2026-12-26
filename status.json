@@ -1,24 +1,32 @@
 {
-  "time": "2026-12-26 19:03:18",
-  "price": 48809.8,
+  "time": "2026-12-26 19:08:20",
+  "price": 48779.1,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
   "plans": [
     "롱러너"
   ],
-  "positions": [],
+  "positions": [
+    {
+      "side": "LONG",
+      "size": 0.129,
+      "entry": 48743.7,
+      "mark": 48781.5,
+      "pnl": 4.88
+    }
+  ],
   "wallet": {
-    "wallet": 1291.35,
-    "available": 1291.35
+    "wallet": 1288.21,
+    "available": 662.56
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.53,
-  "btc_d": 55.191,
-  "eth_d": 10.718,
-  "eth_price": 1558.9,
-  "eth_btc": 0.03192,
-  "usdtd_dir": "rising",
+  "usdt_d": 9.542,
+  "btc_d": 55.183,
+  "eth_d": 10.712,
+  "eth_price": 1556.9,
+  "eth_btc": 0.03197,
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-26 07:30:03,49809.5,R1,\"🔻[숏되돌림 1/2] 50,100 거부 확인 숏 0.11 (0.5 되돌림)\"",
     "2026-12-26 09:54:58,49892.5,RELOAD,1 plans / kept ['롱러너']",
