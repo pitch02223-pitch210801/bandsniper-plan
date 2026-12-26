@@ -12,30 +12,7 @@
     "max_trades": 8
   },
   "_version": "autopull-v1278-retrace-short",
-  "plans": [
-    {
-      "name": "롱받기",
-      "adopt": true,
-      "side": "long",
-      "stop": {
-        "price": 47500,
-        "msg": "🟡 [롱받기] 손절 47,500 — ABC 1.618(47,750) 아래 = 단순 지그재그 무효. 전량 청산."
-      },
-      "targets": [
-        {
-          "price": 49000,
-          "close_pct": 0.4,
-          "breakeven": true,
-          "msg": "🟢 [롱받기] 반익 49,000(깨진 박스하단 재테스트) 40% 익절 + 나머지 본절 이동. 반익반본."
-        },
-        {
-          "price": 49500,
-          "close_pct": 1.0,
-          "msg": "🟢 [롱받기] 49,500 전량 익절."
-        }
-      ]
-    }
-  ],
+  "plans": [],
   "alerts": [
     {
       "price": 50100,
@@ -59,5 +36,5 @@
       "msg": "📟 49,000 하향 — 롱 손절선 + 숏 1차 익절 접근(드랍 진행)."
     }
   ],
-  "version": "v1281-long-adopt"
+  "version": "v1282-empty-stop-crashloop"
 }
