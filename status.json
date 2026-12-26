@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 18:48:18",
-  "price": 48959.2,
+  "time": "2026-12-26 18:53:22",
+  "price": 48882.5,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -16,8 +16,8 @@
   "usdt_d": 9.51,
   "btc_d": 55.221,
   "eth_d": 10.729,
-  "eth_price": 1564.6,
-  "eth_btc": 0.03195,
+  "eth_price": 1560.6,
+  "eth_btc": 0.03196,
   "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-26 07:30:03,49809.5,R1,\"🔻[숏되돌림 1/2] 50,100 거부 확인 숏 0.11 (0.5 되돌림)\"",
