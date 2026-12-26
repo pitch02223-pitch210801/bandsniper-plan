@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 13:07:42",
-  "price": 48811.0,
+  "time": "2026-12-26 13:12:44",
+  "price": 48867.8,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -16,8 +16,8 @@
   "usdt_d": 9.365,
   "btc_d": 54.328,
   "eth_d": 10.522,
-  "eth_price": 1559.8,
-  "eth_btc": 0.03187,
+  "eth_price": 1558.3,
+  "eth_btc": 0.03188,
   "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-25 19:01:01,50401.2,RELOAD,2 plans / kept ['롱러너']",
