@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 10:27:19",
-  "price": 49964.5,
+  "time": "2026-12-26 10:32:19",
+  "price": 50023.1,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -12,8 +12,8 @@
       "side": "LONG",
       "size": 0.052,
       "entry": 47696.4,
-      "mark": 49964.5,
-      "pnl": 117.94
+      "mark": 50020.8,
+      "pnl": 120.87
     }
   ],
   "wallet": {
@@ -24,8 +24,8 @@
   "usdt_d": 9.223,
   "btc_d": 54.552,
   "eth_d": 10.551,
-  "eth_price": 1590.5,
-  "eth_btc": 0.03183,
+  "eth_price": 1590.1,
+  "eth_btc": 0.03181,
   "usdtd_dir": "falling",
   "recent_events": [
     "2026-12-25 16:51:39,50177.1,STOP,\"🔴 [숏관리] 50,150 손절 — 전고 49,949 무효선 위(50k 라운드+throw-over 여유). 여기 뚫고 안착=5완성 카운트 틀림(3파였음) → 숏 전량 정리. 현 live 숏 0.071@49,560.\"",
