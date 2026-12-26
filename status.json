@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 16:48:05",
-  "price": 49015.7,
+  "time": "2026-12-26 16:53:05",
+  "price": 49165.8,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -16,8 +16,8 @@
   "usdt_d": 9.515,
   "btc_d": 55.269,
   "eth_d": 10.698,
-  "eth_price": 1560.0,
-  "eth_btc": 0.03183,
+  "eth_price": 1562.0,
+  "eth_btc": 0.0318,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-26 07:03:24,50235.2,ALERT,\"A50100 / 📟 50,100(0.5 되돌림) 도달 — 거부=숏 체결. 테더·거부캔들 확인.\"",
