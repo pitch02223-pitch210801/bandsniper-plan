@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-26 15:52:59",
-  "price": 48913.3,
+  "time": "2026-12-26 15:57:59",
+  "price": 48913.4,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -13,11 +13,11 @@
     "available": 1291.35
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.522,
-  "btc_d": 55.246,
-  "eth_d": 10.686,
-  "eth_price": 1556.8,
-  "eth_btc": 0.03183,
+  "usdt_d": 9.528,
+  "btc_d": 55.23,
+  "eth_d": 10.689,
+  "eth_price": 1556.9,
+  "eth_btc": 0.03184,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-26 06:38:31,49934.0,ARM,\"🕸️ [숏되돌림] 49,900 상향 — 반등 되돌림 숏 무장. 50,100(0.5)·50,400(0.786) 거부 시 풀시드 숏. 손절 50,750.\"",
