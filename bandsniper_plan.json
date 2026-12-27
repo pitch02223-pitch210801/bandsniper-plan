@@ -13,28 +13,7 @@
   },
   "_version": "autopull-v1278-retrace-short",
   "plans": [],
-  "alerts": [
-    {
-      "price": 50100,
-      "dir": "up",
-      "id": "A50100",
-      "cooldown_sec": 3600,
-      "msg": "📟 50,100(0.5 되돌림) 도달 — 거부=숏 체결. 테더·거부캔들 확인."
-    },
-    {
-      "price": 50670,
-      "dir": "up",
-      "id": "A50670",
-      "cooldown_sec": 3600,
-      "msg": "📟 50,670(C탑) 재돌파 — 되돌림 무효=눌림롱이었음. 숏 손절 50,750 근접, 롱 관점."
-    },
-    {
-      "price": 49000,
-      "dir": "down",
-      "id": "D49000",
-      "cooldown_sec": 3600,
-      "msg": "📟 49,000 하향 — 롱 손절선 + 숏 1차 익절 접근(드랍 진행)."
-    }
-  ],
-  "version": "v1282-empty-stop-crashloop"
+  "alerts": [],
+  "version": "v1283-flat-kill-short-2103",
+  "force_reload": 1798373022
 }
