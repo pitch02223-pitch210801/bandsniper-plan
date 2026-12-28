@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-28 11:42:45",
-  "price": 48682.0,
+  "time": "2026-12-28 11:47:46",
+  "price": 48500.7,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "autopull-v1278-retrace-short",
@@ -14,8 +14,8 @@
   "usdt_d": 9.571,
   "btc_d": 55.188,
   "eth_d": 10.765,
-  "eth_price": 1562.2,
-  "eth_btc": 0.03209,
+  "eth_price": 1558.3,
+  "eth_btc": 0.03212,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-26 23:28:24,49334.1,TG_CONNECTED,live",
