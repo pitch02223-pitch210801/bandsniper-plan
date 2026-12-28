@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-29 08:35:09",
-  "price": 48982.1,
+  "time": "2026-12-29 08:40:10",
+  "price": 48949.6,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -8,25 +8,17 @@
     "롱반등",
     "숏이탈"
   ],
-  "positions": [
-    {
-      "side": "SHORT",
-      "size": 0.145,
-      "entry": 49031.0,
-      "mark": 48977.8,
-      "pnl": 7.72
-    }
-  ],
+  "positions": [],
   "wallet": {
-    "wallet": 1421.77,
-    "available": 713.54
+    "wallet": 1431.66,
+    "available": 1431.66
   },
   "cum_pnl_sim": 0.0,
   "usdt_d": 9.346,
   "btc_d": 54.478,
   "eth_d": 10.618,
-  "eth_price": 1572.3,
-  "eth_btc": 0.03207,
+  "eth_price": 1570.0,
+  "eth_btc": 0.03208,
   "usdtd_dir": "falling",
   "recent_events": [
     "2026-12-26 23:28:36,49334.1,START,0 plans / mode live / seed 200 lev 10",
