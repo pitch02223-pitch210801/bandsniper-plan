@@ -11,9 +11,74 @@
     "leverage": 10,
     "max_trades": 8
   },
-  "_version": "autopull-v1278-retrace-short",
-  "plans": [],
+  "_version": "v1284-47550-referee",
+  "plans": [
+    {
+      "name": "롱반등",
+      "side": "long",
+      "arm_at": {
+        "price": 47900,
+        "dir": "down",
+        "msg": "🕸️ [롱반등] 47,900 하향 — 47,550 지지존 접근, 롱 무장."
+      },
+      "ladder": [
+        {
+          "id": "L1",
+          "price": 47539,
+          "mode": "touch",
+          "qty": 0.1,
+          "size": 1.0,
+          "msg": "🟢 [롱반등] 47,539 지정가 매수 (MA99+0.382 겹침). ※반응확인은 수동으로."
+        }
+      ],
+      "stop": {
+        "price": 46400,
+        "msg": "🟡 [롱반등] 손절 46,400 (0.5 밑). 깨지면 수렴 무효, 하락 지속."
+      },
+      "targets": [
+        {
+          "id": "LTP",
+          "price": 50669,
+          "close_pct": 1.0,
+          "msg": "🟢 [롱반등] 50,669 전고점 익절. ※반익은 수동으로 먼저."
+        }
+      ]
+    },
+    {
+      "name": "숏이탈",
+      "side": "short",
+      "arm_at": {
+        "price": 48000,
+        "dir": "down",
+        "msg": "🕸️ [숏이탈] 48,000 하향 — 47,550 이탈 대비 숏 무장."
+      },
+      "ladder": [
+        {
+          "id": "S1",
+          "price": 47400,
+          "mode": "break",
+          "qty": 0.1,
+          "buffer": 50,
+          "hold_sec": 60,
+          "size": 1.0,
+          "msg": "🔻 [숏이탈] 47,400 하향이탈+리테스트 숏 (47,550 지지 붕괴=수렴무효/하락지속)."
+        }
+      ],
+      "stop": {
+        "price": 48600,
+        "msg": "🟡 [숏이탈] 손절 48,600 (직전 하단저항 위). 재탈환 시 숏 무효."
+      },
+      "targets": [
+        {
+          "id": "STP",
+          "price": 46503,
+          "close_pct": 1.0,
+          "msg": "🟢 [숏이탈] 46,503(0.5) 익절. ※반익 수동."
+        }
+      ]
+    }
+  ],
   "alerts": [],
-  "version": "v1283-flat-kill-short-2103",
+  "version": "v1284-47550-referee",
   "force_reload": 1798373022
 }
