@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-29 02:14:29",
-  "price": 48604.6,
+  "time": "2026-12-29 02:19:29",
+  "price": 48590.8,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -14,10 +14,10 @@
     "available": 1425.32
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.45,
+  "usdt_d": 9.456,
   "btc_d": 54.429,
-  "eth_d": 10.529,
-  "eth_price": 1545.1,
+  "eth_d": 10.521,
+  "eth_price": 1544.7,
   "eth_btc": 0.0318,
   "usdtd_dir": "flat",
   "recent_events": [
