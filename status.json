@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-29 07:40:03",
-  "price": 48645.7,
+  "time": "2026-12-29 07:45:06",
+  "price": 48677.8,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -17,8 +17,8 @@
   "usdt_d": 9.425,
   "btc_d": 54.353,
   "eth_d": 10.586,
-  "eth_price": 1555.0,
-  "eth_btc": 0.03204,
+  "eth_price": 1558.2,
+  "eth_btc": 0.03202,
   "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-26 23:28:36,49334.1,START,0 plans / mode live / seed 200 lev 10",
