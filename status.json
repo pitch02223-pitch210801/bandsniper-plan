@@ -1,10 +1,13 @@
 {
-  "time": "2026-12-28 15:28:12",
-  "price": 48395.1,
+  "time": "2026-12-28 15:33:13",
+  "price": 48372.8,
   "mode": "live",
   "bot_version": "v1266",
-  "plan_version": "autopull-v1278-retrace-short",
-  "plans": [],
+  "plan_version": "v1284-47550-referee",
+  "plans": [
+    "롱반등",
+    "숏이탈"
+  ],
   "positions": [],
   "wallet": {
     "wallet": 1322.31,
@@ -14,17 +17,17 @@
   "usdt_d": 9.614,
   "btc_d": 55.127,
   "eth_d": 10.771,
-  "eth_price": 1555.8,
+  "eth_price": 1554.4,
   "eth_btc": 0.03214,
   "usdtd_dir": "flat",
   "recent_events": [
-    "2026-12-26 23:28:24,49334.1,TG_CONNECTED,live",
     "2026-12-26 23:28:30,49334.1,START,1 plans / mode live / seed 200 lev 10",
     "2026-12-26 23:28:30,49334.0,TG_CONNECTED,live",
     "2026-12-26 23:28:36,49334.1,START,0 plans / mode live / seed 200 lev 10",
     "2026-12-26 23:28:38,49337.2,TG_CONNECTED,live",
     "2026-12-27 07:26:38,48995.2,ALERT,\"D49000 / 📟 49,000 하향 — 롱 손절선 + 숏 1차 익절 접근(드랍 진행).\"",
     "2026-12-27 20:55:27,50104.5,ALERT,\"A50100 / 📟 50,100(0.5 되돌림) 도달 — 거부=숏 체결. 테더·거부캔들 확인.\"",
-    "2026-12-27 21:04:20,49918.6,RELOAD,0 plans / kept []"
+    "2026-12-27 21:04:20,49918.6,RELOAD,0 plans / kept []",
+    "2026-12-28 15:29:16,48401.3,RELOAD,2 plans / kept []"
   ]
 }
