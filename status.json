@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-28 23:24:08",
-  "price": 48433.2,
+  "time": "2026-12-28 23:29:13",
+  "price": 48400.0,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -13,8 +13,8 @@
       "side": "LONG",
       "size": 0.134,
       "entry": 48045.3,
-      "mark": 48438.1,
-      "pnl": 52.63
+      "mark": 48400.7,
+      "pnl": 47.62
     }
   ],
   "wallet": {
@@ -26,7 +26,7 @@
   "btc_d": 54.365,
   "eth_d": 10.487,
   "eth_price": 1536.0,
-  "eth_btc": 0.03172,
+  "eth_btc": 0.03174,
   "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-26 23:28:36,49334.1,START,0 plans / mode live / seed 200 lev 10",
