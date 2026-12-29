@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-29 15:00:50",
-  "price": 49024.9,
+  "time": "2026-12-29 15:05:50",
+  "price": 49007.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -13,8 +13,8 @@
       "side": "SHORT",
       "size": 0.145,
       "entry": 49158.0,
-      "mark": 49027.3,
-      "pnl": 18.96
+      "mark": 49007.9,
+      "pnl": 21.76
     }
   ],
   "wallet": {
@@ -25,7 +25,7 @@
   "usdt_d": 9.327,
   "btc_d": 54.431,
   "eth_d": 10.654,
-  "eth_price": 1575.5,
+  "eth_price": 1575.9,
   "eth_btc": 0.03216,
   "usdtd_dir": "flat",
   "recent_events": [
