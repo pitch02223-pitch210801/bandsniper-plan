@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30 06:22:33",
-  "price": 47996.3,
+  "time": "2026-12-30 06:27:33",
+  "price": 48024.8,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -13,8 +13,8 @@
       "side": "SHORT",
       "size": 0.073,
       "entry": 49158.0,
-      "mark": 48004.8,
-      "pnl": 84.18
+      "mark": 48024.9,
+      "pnl": 82.72
     }
   ],
   "wallet": {
