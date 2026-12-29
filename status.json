@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30 01:17:03",
-  "price": 48118.2,
+  "time": "2026-12-30 01:22:04",
+  "price": 48088.8,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1284-47550-referee",
@@ -13,8 +13,8 @@
       "side": "SHORT",
       "size": 0.073,
       "entry": 49158.0,
-      "mark": 48115.4,
-      "pnl": 76.11
+      "mark": 48095.8,
+      "pnl": 77.54
     }
   ],
   "wallet": {
@@ -22,12 +22,12 @@
     "available": 1130.46
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.457,
-  "btc_d": 54.196,
-  "eth_d": 10.553,
-  "eth_price": 1535.7,
-  "eth_btc": 0.032,
-  "usdtd_dir": "flat",
+  "usdt_d": 9.486,
+  "btc_d": 54.147,
+  "eth_d": 10.538,
+  "eth_price": 1539.2,
+  "eth_btc": 0.03203,
+  "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-26 23:28:36,49334.1,START,0 plans / mode live / seed 200 lev 10",
     "2026-12-26 23:28:38,49337.2,TG_CONNECTED,live",
