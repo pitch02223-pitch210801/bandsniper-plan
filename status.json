@@ -1,6 +1,6 @@
 {
-  "time": "2027-01-01 01:36:43",
-  "price": 49226.1,
+  "time": "2027-01-01 01:41:44",
+  "price": 49185.9,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1285-pipetest-observe",
@@ -11,10 +11,10 @@
     "available": 1596.95
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.29,
-  "btc_d": 54.521,
-  "eth_d": 10.71,
-  "eth_price": 1589.2,
+  "usdt_d": 9.303,
+  "btc_d": 54.53,
+  "eth_d": 10.686,
+  "eth_price": 1584.0,
   "eth_btc": 0.0322,
   "usdtd_dir": "flat",
   "recent_events": [
