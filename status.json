@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-31 09:04:55",
-  "price": 49995.0,
+  "time": "2026-12-31 09:09:55",
+  "price": 50030.1,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1285-pipetest-observe",
@@ -14,7 +14,7 @@
   "usdt_d": 9.215,
   "btc_d": 54.749,
   "eth_d": 10.632,
-  "eth_price": 1597.1,
+  "eth_price": 1598.3,
   "eth_btc": 0.03196,
   "usdtd_dir": "flat",
   "recent_events": [
