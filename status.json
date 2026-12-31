@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-31 17:25:52",
-  "price": 51176.2,
+  "time": "2026-12-31 17:30:52",
+  "price": 51130.5,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1285-pipetest-observe",
@@ -14,9 +14,9 @@
   "usdt_d": 9.087,
   "btc_d": 55.165,
   "eth_d": 10.355,
-  "eth_price": 1639.4,
+  "eth_price": 1640.6,
   "eth_btc": 0.03208,
-  "usdtd_dir": "rising",
+  "usdtd_dir": "flat",
   "recent_events": [
     "2026-12-28 15:29:16,48401.3,RELOAD,2 plans / kept []",
     "2026-12-28 16:11:02,47997.0,ARM,\"🕸️ [숏이탈] 48,000 하향 — 47,550 이탈 대비 숏 무장.\"",
