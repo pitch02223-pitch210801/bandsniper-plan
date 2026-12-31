@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-31 21:21:16",
-  "price": 50876.4,
+  "time": "2026-12-31 21:26:17",
+  "price": 50866.6,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1285-pipetest-observe",
@@ -10,8 +10,8 @@
       "side": "LONG",
       "size": 0.155,
       "entry": 50898.6,
-      "mark": 50876.8,
-      "pnl": -3.38
+      "mark": 50871.0,
+      "pnl": -4.27
     }
   ],
   "wallet": {
@@ -19,12 +19,12 @@
     "available": 792.55
   },
   "cum_pnl_sim": 0.0,
-  "usdt_d": 9.065,
-  "btc_d": 54.885,
-  "eth_d": 10.726,
-  "eth_price": 1634.1,
-  "eth_btc": 0.03211,
-  "usdtd_dir": "flat",
+  "usdt_d": 9.077,
+  "btc_d": 54.871,
+  "eth_d": 10.716,
+  "eth_price": 1632.7,
+  "eth_btc": 0.03212,
+  "usdtd_dir": "rising",
   "recent_events": [
     "2026-12-28 15:29:16,48401.3,RELOAD,2 plans / kept []",
     "2026-12-28 16:11:02,47997.0,ARM,\"🕸️ [숏이탈] 48,000 하향 — 47,550 이탈 대비 숏 무장.\"",
