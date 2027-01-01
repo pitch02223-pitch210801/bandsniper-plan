@@ -1,6 +1,6 @@
 {
-  "time": "2027-01-02 06:54:57",
-  "price": 47765.6,
+  "time": "2027-01-02 06:59:58",
+  "price": 47820.3,
   "mode": "live",
   "bot_version": "v1266",
   "plan_version": "v1285-pipetest-observe",
@@ -10,8 +10,8 @@
       "side": "LONG",
       "size": 0.796,
       "entry": 47629.6,
-      "mark": 47776.0,
-      "pnl": 116.52
+      "mark": 47820.2,
+      "pnl": 151.72
     }
   ],
   "wallet": {
@@ -22,7 +22,7 @@
   "usdt_d": 9.492,
   "btc_d": 53.745,
   "eth_d": 10.743,
-  "eth_price": 1567.3,
+  "eth_price": 1567.5,
   "eth_btc": 0.03286,
   "usdtd_dir": "rising",
   "recent_events": [
